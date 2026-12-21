@@ -45,8 +45,10 @@ Desk, never in the chat.
 - `mod-duel-reset` 7 behind (pushed today) · `mod-player-bot-level-brackets` 4 · `mod-quest-loot-party` 1
 - `mod-learn-spells`, `mod-solo-lfg`: up to date
 - Pi system packages: ~40 waiting, none of them MySQL or build tools (that's IT's)
-- [ ] An update plan: backup first, update core + playerbots together, rebuild (about an hour
-      or more on the Pi), let the database updates apply, play-test. A Desk card when ready
+- [x] The update plan (Javier asked 12/20): `research/2026-12-update-plan.md`, issue #4, 11 steps.
+      Found: path-finding maps must be regenerated (mmaps v19 → v20), playerbots settings renamed
+- [ ] **Update, Step 1: backup and a way back** (Javier, sudo) · on the Home Desk: wow-02
+- [ ] Steps 2–11 of #4, one at a time
 
 **Room to-do:**
 - [ ] Javier forgot his game password (12/20): reset with `scripts/reset-password.sh` (on the

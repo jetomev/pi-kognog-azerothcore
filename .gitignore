@@ -38,3 +38,6 @@ credentials*
 .vscode/
 .idea/
 site/
+
+# ── Run logs from the update scripts (desktop side) ─────────────────────
+/logs/

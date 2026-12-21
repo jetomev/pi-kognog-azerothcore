@@ -269,7 +269,7 @@ The server is built from **source code** (the human-readable program text) kept 
 `/mnt/nvme/azerothcore-wotlk` and its `modules/` folder. The realm does **not** run from
 that text: it runs the programs already built from it, in `env/dist`. So the source can be
 moved to the new versions while the realm keeps running, and nothing changes in the game
-until the new programs are built (next) and switched in (Part E).
+until the new programs are built (next) and switched in (Part F).
 
 [`scripts/update/step3-code.sh`](https://github.com/jetomev/pi-kognog-azerothcore/blob/main/scripts/update/step3-code.sh)
 moves the core and each module to its **pinned** version, the exact one you tested in
@@ -423,7 +423,7 @@ OK
 ```
 
 The `rev.` must start with the core version you pinned. The realm is still running the old
-programs; they are switched in Part E.
+programs; they are switched in Part F.
 
 ### ⚠ If it went wrong
 
@@ -550,7 +550,82 @@ change with no home in the new files and a made-up unknown module each stop it w
 nothing written. On the Pi 12/21/2026: OK, the live settings' fingerprints unchanged, both
 services active.*
 
-The new settings go live with the new programs in Part E.
+The new settings go live with the new programs in Part F.
+
+---
+
+## Part E — The new maps onto the Pi (beside the old ones, not live yet)
+
+### What this is
+
+The path-finding maps you built in Part B are on your desktop. This part copies them to the
+Pi, into the same staging folder as the new programs and settings, and checks **every file**
+against the fingerprint list (checksums) you wrote at the end of Part B. A map file damaged
+in the copy would not show up as an error; it would show up as bots walking into walls in
+one corner of the world, weeks later. The fingerprints make it show up now.
+
+The script runs **on your desktop** and needs no `sudo`. It:
+
+1. checks the desktop copy first (every file against its fingerprint), so you never copy a
+   broken file;
+2. copies with `rsync` at the Pi's lowest priority, so the running realm doesn't feel it,
+   comparing each file's **contents**, not only its size and date;
+3. has the Pi count the files and check every one against the same fingerprint list;
+4. checks that the realm's own maps were not touched, and that both services still run.
+
+It ends with `OK`. Running it again is safe: it only sends what is missing or different.
+
+### 1. Run it
+
+**On your desktop**, from the guide's folder (it expects the Part B workspace in
+`~/azerothcore-update-2026-12/extract`; change `EXTRACT=` if yours is elsewhere):
+
+```
+scripts/update/step6-mmaps.sh
+```
+
+About 6 GB goes over the network: a little over a minute on a wired home network, and a
+couple more minutes for both machines to check every file.
+
+### ✅ Checkpoint
+
+The script ends like this (ours, 12/21/2026):
+
+```
+sent 6,379,127,117 bytes  received 71,881 bytes  89,219,566.41 bytes/sec
+Copied in 71 s.
+The Pi checks every file...
+3781 files on the Pi
+Pi copy intact: every file matches its fingerprint.
+The realm's own maps in /mnt/nvme/azerothcore-wotlk/env/dist/data/mmaps are unchanged.
+Realm services: active active
+OK
+```
+
+The file count is yours: it must match the number of lines in your `mmaps.SHA256SUMS`.
+The new maps take about 6 GB on the Pi, next to the old 2 GB; the old ones are moved aside
+in Part F, not deleted.
+
+### ⚠ If it went wrong
+
+- **`STOP: a map file on the desktop is damaged`**: a file in your workspace changed since
+  Part B (the line above it names the file, ending `FAILED`). Rebuild that tile (Part B,
+  step 5) and write the fingerprints again. Nothing was copied.
+- **`STOP: ... files in mmaps/ but ... in the list`**: the workspace and the fingerprint list
+  disagree. Write the list again (end of Part B). Nothing was copied.
+- **`STOP: the copy did not finish`** (the network dropped, the Pi rebooted): run the script
+  again; it carries on where it stopped.
+- **`STOP: the Pi's copy does not match`**: run the script again. It compares contents, so it
+  sends the damaged or missing file again and checks once more.
+- **`Permission denied (publickey)`**: the script uses `tphome@192.168.1.220`. If your SSH
+  login to the Pi goes through a name in `~/.ssh/config`, use that: `PI=yourname
+  scripts/update/step6-mmaps.sh`.
+
+*Proven 12/21/2026 in both directions: the first run copied 3,781 files in 71 s and every
+one matched on the Pi. Then we damaged one byte of one copied tile on the Pi on purpose,
+keeping its size and date, so a quick copy would have missed it. The Pi's check said
+`FAILED`; a second run sent only that file (about 148 KB) and ended `OK`. The realm kept
+running throughout.*
 
 ---
 
@@ -558,5 +633,5 @@ The new settings go live with the new programs in Part E.
 
 These parts are written as each one is done and proven:
 
-- **Part E** — The switch, and how to roll back.
-- **Part F** — Re-applying custom database changes, health checks and a play test.
+- **Part F** — The switch, and how to roll back.
+- **Part G** — Re-applying custom database changes, health checks and a play test.

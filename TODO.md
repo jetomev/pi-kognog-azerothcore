@@ -54,8 +54,10 @@ Desk, never in the chat.
 - [x] Step 4, build the new server beside the running one · OK 12/21 00:04, 101 min (130 min across 3 runs). Staged in /mnt/nvme/update-2026-12-stage, rev 020e207d73eb, live programs unchanged. duel-reset re-pinned to 36970cda9, level-brackets dropped (aside in /mnt/nvme/update-2026-12-aside/), both Balih's yes.
 - [ ] Add a module pre-compile check to step4-build.sh (both module stops would have shown in seconds).
 - [x] Step 5, our settings onto the new settings files · OK 12/21 00:23. scripts/update/step5-settings.sh measured 4 changes of ours + switched on the built-in level brackets (ranges already identical). New .conf files in the staging etc; live settings untouched.
+- [x] Step 6, the new path-finding maps onto the Pi · OK 12/21 17:43. scripts/update/step6-mmaps.sh copied 3,781 files (6 GB) in 71 s into the staging data/mmaps, every file matched on the Pi, live maps untouched. Failing direction proven: one byte damaged on the Pi → FAILED → re-run sent only that tile → OK. Chapter 11 Part E.
+- [ ] Step 7 note: the old live data/mmaps goes aside too (staged one is 6 GB, old 2.1 GB; 98G free).
 - [ ] Step 7 note: the live etc/modules/mod_player_bot_level_brackets.conf goes aside with the old settings (no module reads it anymore).
-- [ ] Steps 6–11 of #4, one at a time
+- [ ] Steps 7–11 of #4, one at a time
 
 **Room to-do:**
 - [x] Javier forgot his game password (12/20): reset with `scripts/reset-password.sh` (on the

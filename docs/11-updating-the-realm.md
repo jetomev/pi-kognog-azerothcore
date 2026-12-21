@@ -261,13 +261,104 @@ Last, write down a checksum of every piece, so the copy to the Pi can be checked
   from the same commit. (This is the server's own message, read from its code; we did not
   hit it, because we built both from `020e207d7`.)
 
+## Part C — The new code (on the Pi, beside the running server)
+
+### What this is
+
+The server is built from **source code** (the human-readable program text) kept in
+`/mnt/nvme/azerothcore-wotlk` and its `modules/` folder. The realm does **not** run from
+that text: it runs the programs already built from it, in `env/dist`. So the source can be
+moved to the new versions while the realm keeps running, and nothing changes in the game
+until the new programs are built (next) and switched in (Part E).
+
+[`scripts/update/step3-code.sh`](https://github.com/jetomev/pi-kognog-azerothcore/blob/main/scripts/update/step3-code.sh)
+moves the core and each module to its **pinned** version, the exact one you tested in
+Part B, not "whatever is newest today". For every piece it:
+
+- **stops if the folder has changes of your own**, which would be lost;
+- **tags the old version** as `pre-update-2026-12`, so going back is one command;
+- downloads the new history and checks the pinned version is really on GitHub;
+- checks **every** piece before it moves **any** of them;
+- moves forward, and stops if the move is not a plain step forward, unless that piece is
+  listed as having its history rewritten upstream (ours: `mod-rndbot-sync`, whose author
+  rewrote it; the "old" change on the Pi is the same change under an older name).
+
+It needs **no `sudo`**: the source folder belongs to your normal user. If you update to
+different versions, change the `PINS` list at the top of the script first. Modules that
+had nothing new (ours: `mod-learn-spells`, `mod-solo-lfg`) are left out and stay as they are.
+
+### 1. Copy the script to the Pi
+
+**On your desktop**, from inside the repository folder:
+
+```
+scp scripts/update/step3-code.sh tphome@192.168.1.220:scripts/update/
+```
+
+### 2. Run it
+
+**On your desktop** (no password needed beyond your SSH login):
+
+```
+ssh tphome@192.168.1.220 bash /home/tphome/scripts/update/step3-code.sh
+```
+
+About 10 seconds for us. It keeps a log in `~/scripts/update/logs/` on the Pi.
+
+### ✅ Checkpoint
+
+It ends with a summary and `OK`. Ours:
+
+```
+Summary:
+  .                                        ceeb3116e -> 020e207d7
+  modules/mod-playerbots                   3fa1c1e49 -> 43b4ac648
+  modules/mod-rndbot-sync                  64d2bb38a -> c58707392
+  modules/mod-duel-reset                   e994acd09 -> 04cabd874
+  modules/mod-player-bot-level-brackets    a1780785f -> a94f9c645
+  modules/mod-quest-loot-party             6f073c1be -> c3955915c
+The realm was not touched: its programs are the ones already built in env/dist.
+To go back: git -C <folder> checkout -B <branch> pre-update-2026-12
+OK
+```
+
+And the realm is still up (both lines say `active`), **on the Pi**:
+
+```
+systemctl is-active azerothcore-worldserver azerothcore-authserver
+```
+
+Running the script a second time is safe: every piece says it is already there, and it
+ends in `OK` again.
+
+### ⚠ If it went wrong
+
+- **`STOP: ... has local changes`**: you (or a module's install step) edited a file in that
+  folder. See what with the `git -C ... status` the message prints. Nothing was moved; keep
+  the change somewhere safe, undo it, and run the script again.
+- **`STOP: ... is not a step forward`**: GitHub's history for that piece no longer contains
+  the version on your Pi. Look at what changed before listing it in `REWRITTEN`; nothing was
+  moved.
+- **To go back to the old code**, for any one piece, **on the Pi** (the branch is
+  `Playerbot` for the core, `master` or `main` for a module, as the script's `PINS` list says):
+
+```
+git -C /mnt/nvme/azerothcore-wotlk/modules/mod-duel-reset checkout -B master pre-update-2026-12
+```
+
+*Proven on a test copy before it ran on the Pi: a local change stops it with nothing
+tagged or moved, an unlisted rewritten piece stops it with nothing moved, a second run is
+harmless, and the go-back command above returns a piece to its old version.*
+
+The new programs are built from this code in the next part.
+
 ---
 
 ## Still to come
 
 These parts are written as each one is done and proven:
 
-- **Part C** — Downloading and building the new code beside the running server.
+- **Part C, continued** — Building the new programs beside the running ones.
 - **Part D** — Carrying your settings over.
 - **Part E** — The switch, and how to roll back.
 - **Part F** — Re-applying custom database changes, health checks and a play test.

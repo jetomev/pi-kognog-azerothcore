@@ -48,7 +48,8 @@ Desk, never in the chat.
 - [x] The update plan (Javier asked 12/20): `research/2026-12-update-plan.md`, issue #4, 11 steps.
       Found: path-finding maps must be regenerated (mmaps v19 → v20), playerbots settings renamed
 - [x] Javier's go for the plan, in chat 12/20 ("let's go!"); wow-02 closed
-- [ ] Step 1, backup and a way back: `scripts/update/step1-backup.sh` on the Pi (65da78c), refusal tested without sudo; Balih runs it · on the Home Desk: wow-03
+- [x] Step 1, backup and a way back: Balih ran it 12/20 7:48 PM, OK in 38 s; kit at `/mnt/nvme/update-2026-12-kit` (checksums re-checked), restore test 103/103 accounts, 1003/1003 characters; wow-03 closed. Guide chapter 11 started (Part A)
+- [ ] Step 2, new path-finding maps (mmaps v20) built on the desktop · Auren, next
 - [ ] Steps 2–11 of #4, one at a time
 
 **Room to-do:**

@@ -53,6 +53,7 @@ nav:
       - "08 · The client side": 08-client-side.md
       - "09 · Your bot party": 09-bot-party.md
       - "10 · Keeping it alive": 10-keeping-it-alive.md
+      - "11 · Updating the realm": 11-updating-the-realm.md
   - Optional:
       - "The bot handbook": optional-bot-handbook.md
       - "Server: modules + add-ons": optional-modules.md

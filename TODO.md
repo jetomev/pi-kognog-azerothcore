@@ -50,7 +50,7 @@ Desk, never in the chat.
 - [x] Javier's go for the plan, in chat 12/20 ("let's go!"); wow-02 closed
 - [x] Step 1, backup and a way back: Balih ran it 12/20 7:48 PM, OK in 38 s; kit at `/mnt/nvme/update-2026-12-kit` (checksums re-checked), restore test 103/103 accounts, 1003/1003 characters; wow-03 closed. Guide chapter 11 started (Part A)
 - [ ] Step 2, new path-finding maps (mmaps v20) built on the desktop · Auren, next
-- [ ] Steps 2–11 of #4, one at a time
+- [ ] Steps 3–11 of #4, one at a time
 
 **Room to-do:**
 - [ ] Javier forgot his game password (12/20): reset with `scripts/reset-password.sh` (on the

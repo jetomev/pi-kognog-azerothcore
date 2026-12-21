@@ -14,13 +14,28 @@ on 2026-12-20 compared every piece with its home on GitHub:
 | AzerothCore, Playerbots fork (`Playerbot` branch) | `ceeb3116e` (07/24) | `020e207d7` (12/15) | 1,978 |
 | `mod-playerbots` | `3fa1c1e4` (07/18) | `43b4ac648` (12/15) | 324 |
 | `mod-rndbot-sync` | `64d2bb3` (07/01) | `c58707392` (11/07) | 10 * |
-| `mod-duel-reset` | `e994acd` | `04cabd874` (12/20) | 7 |
-| `mod-player-bot-level-brackets` | `a178078` | `a94f9c645` (09/22) | 4 |
+| `mod-duel-reset` | `e994acd` | `36970cda9` (12/08) †, first `04cabd874` (12/20) | 6 |
+| `mod-player-bot-level-brackets` | `a178078` | **dropped** ‡ (built into `mod-playerbots`) | — |
 | `mod-quest-loot-party` | `6f073c1` | `c3955915c` (10/12) | 1 |
 | `mod-learn-spells`, `mod-solo-lfg` | — | — | up to date |
 
 \* The author of `mod-rndbot-sync` rewrote its history on GitHub; the "extra" commit on the
 Pi is the same change under an older name. Not a local edit of ours.
+
+† Re-pinned during Step 4 (12/20): `04cabd874` was written for the main AzerothCore,
+whose cooldown storage changed after the Playerbots fork was last synced, and two of its
+lines do not compile against our core. `36970cda9` (12/08) differs from it by exactly those
+two lines and compiles. Balih's yes, in chat.
+
+‡ Dropped during Step 4 (12/20): `mod-playerbots` took level brackets in as a built-in
+feature on 2026-08-07 (commit `6cc5e3ad`, settings `Playerbots.LevelBrackets.*`) and later
+renamed a setting the separate module still uses, so the module no longer compiles. Its
+folder was moved to `/mnt/nvme/update-2026-12-aside/` (not deleted). **Step 5 must switch
+on the built-in one** (`Playerbots.LevelBrackets.Enabled = 1`, default 0) with our same nine
+ranges and percentages, copied from `mod_player_bot_level_brackets.conf`. Not carried over:
+the two debug switches and the guild-tracker timer (no built-in equivalent). The old
+module's guild-tracker table in the characters database stays where it is, unused.
+Balih's yes, in chat.
 
 The version numbers are pinned here so that the update is the same from the first step to
 the last, even if GitHub moves on while we work.

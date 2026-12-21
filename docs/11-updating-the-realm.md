@@ -287,6 +287,23 @@ It needs **no `sudo`**: the source folder belongs to your normal user. If you up
 different versions, change the `PINS` list at the top of the script first. Modules that
 had nothing new (ours: `mod-learn-spells`, `mod-solo-lfg`) are left out and stay as they are.
 
+Two of our modules changed their place in the list during the build (next part), and the
+script above already has both changes:
+
+- **`mod-duel-reset`** is pinned to `36970cda9` (12/08), not its newest `04cabd874` (12/20).
+  The newest one was written for the main AzerothCore, whose spell-cooldown code differs
+  from the Playerbots edition we run, and two of its lines do not compile against it.
+- **`mod-player-bot-level-brackets`** is **gone**. `mod-playerbots` took it in as a
+  built-in feature in August 2026 (settings named `Playerbots.LevelBrackets.*`), and the
+  separate module no longer compiles against it. Move its folder out of `modules/` (not
+  deleted, so it can come back), **on the Pi**:
+
+```
+mkdir -p /mnt/nvme/update-2026-12-aside && mv /mnt/nvme/azerothcore-wotlk/modules/mod-player-bot-level-brackets /mnt/nvme/update-2026-12-aside/
+```
+
+  The built-in one ships switched **off**; Part D switches it on with your old ranges.
+
 ### 1. Copy the script to the Pi
 
 **On your desktop**, from inside the repository folder:
@@ -314,8 +331,7 @@ Summary:
   .                                        ceeb3116e -> 020e207d7
   modules/mod-playerbots                   3fa1c1e49 -> 43b4ac648
   modules/mod-rndbot-sync                  64d2bb38a -> c58707392
-  modules/mod-duel-reset                   e994acd09 -> 04cabd874
-  modules/mod-player-bot-level-brackets    a1780785f -> a94f9c645
+  modules/mod-duel-reset                   e994acd09 -> 36970cda9
   modules/mod-quest-loot-party             6f073c1be -> c3955915c
 The realm was not touched: its programs are the ones already built in env/dist.
 To go back: git -C <folder> checkout -B <branch> pre-update-2026-12
@@ -350,7 +366,87 @@ git -C /mnt/nvme/azerothcore-wotlk/modules/mod-duel-reset checkout -B master pre
 tagged or moved, an unlisted rewritten piece stops it with nothing moved, a second run is
 harmless, and the go-back command above returns a piece to its old version.*
 
-The new programs are built from this code in the next part.
+The new programs are built from this code next.
+
+### 3. Build the new programs, beside the running ones
+
+[`scripts/update/step4-build.sh`](https://github.com/jetomev/pi-kognog-azerothcore/blob/main/scripts/update/step4-build.sh)
+builds the new server into its **own** folders while the realm keeps running:
+
+- the work goes into `build-2026-12` (next to July's `build`), and the finished programs
+  into a staging folder, `/mnt/nvme/update-2026-12-stage`, **not** into `env/dist`;
+- it uses July's settings from Chapter 5 (clang, Release, modules built in), so the new
+  programs still read their settings from `env/dist/etc` when they are switched in;
+- it marks itself **kill-me-first** for the Pi's out-of-memory guard and runs at the
+  lowest priority, so if memory ever runs short the build dies, not the realm, and the
+  players don't feel it. It writes down free memory every 30 seconds;
+- it uses 3 of the Pi's 4 cores, leaving one for the realm;
+- it notes the fingerprints of the running programs before it starts and checks them
+  again at the end, so you know it did not touch them.
+
+No `sudo`. It takes over an hour, so it runs inside `screen` (a terminal that keeps going
+after you disconnect). If it stops, fix the cause and run it again: it picks up where it
+stopped instead of starting over.
+
+**On your desktop**, copy it over and start it:
+
+```
+scp scripts/update/step4-build.sh tphome@192.168.1.220:scripts/update/
+```
+
+```
+ssh tphome@192.168.1.220 screen -dmS step4 bash /home/tphome/scripts/update/step4-build.sh
+```
+
+To look in on it at any time, **on your desktop**:
+
+```
+ssh tphome@192.168.1.220 tail -3 /home/tphome/scripts/update/logs/step4-build-latest.log
+```
+
+For us it took **about 2 hours 10 minutes** of building in all (three runs, see below),
+with 3 cores at the lowest priority beside a running realm. Free memory never went below
+about 8 GB of 16, and the Pi never touched its swap.
+
+### ✅ Checkpoint
+
+The log ends like this (ours):
+
+```
+Built in 101 min 24 s.
+Installed into /mnt/nvme/update-2026-12-stage/mnt/nvme/azerothcore-wotlk/env/dist
+New worldserver says: AzerothCore rev. 020e207d73eb 2026-12-15 14:58:09 -0800 (Playerbot branch) (Unix, Release, Static)
+The running programs are unchanged (same fingerprints as before).
+Realm services: active active
+Memory during the build: lowest available 7973 MB
+OK
+```
+
+The `rev.` must start with the core version you pinned. The realm is still running the old
+programs; they are switched in Part E.
+
+### ⚠ If it went wrong
+
+- **A module does not compile** (`error:` in the build, and the script stops with `the
+  build failed after N min`): a module's newest version no longer fits the core. Ours had
+  two, and each one cost a restart:
+    - `DuelReset.cpp ... member reference base type 'const unsigned int'`: the module's
+      newest version was written for the main AzerothCore. Fix: pin the version before it
+      (`36970cda9`), move the module there, and run the script again.
+    - `mod-player-bot-level-brackets.cpp ... no member named 'equipAndSpecPersistence' in
+      'PlayerbotAIConfig'`: the module is now built into `mod-playerbots`. Fix: move its
+      folder aside (the command in "What this is" above) and run the script again.
+
+    Both are written into the scripts already; you should not meet them with the pinned
+    versions. **Lesson:** check that every module compiles against the new core *before*
+    starting a build this long. We found both one at a time, an hour apart.
+- **`STOP: the source is at ..., not 020e207d7`**: Step 3 (above) did not run, or ran
+  with other pins. Nothing was built.
+- **`STOP: only N GB free`**: the build needs about 15 GB on `/mnt/nvme`.
+
+*Proven on the Pi on 12/20/2026: the wrong-version guard stops it with no folders made;
+two module stops were fixed and the run resumed where it stopped; the finished build
+reports the pinned version, and the running programs kept their fingerprints throughout.*
 
 ---
 
@@ -358,7 +454,6 @@ The new programs are built from this code in the next part.
 
 These parts are written as each one is done and proven:
 
-- **Part C, continued** — Building the new programs beside the running ones.
 - **Part D** — Carrying your settings over.
 - **Part E** — The switch, and how to roll back.
 - **Part F** — Re-applying custom database changes, health checks and a play test.

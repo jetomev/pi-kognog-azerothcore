@@ -31,10 +31,12 @@ PINS=(
   ".|Playerbot|020e207d7"
   "modules/mod-playerbots|master|43b4ac648"
   "modules/mod-rndbot-sync|main|c58707392"
-  "modules/mod-duel-reset|master|04cabd874"
-  "modules/mod-player-bot-level-brackets|main|a94f9c645"
+  "modules/mod-duel-reset|master|36970cda9"
   "modules/mod-quest-loot-party|master|c3955915c"
 )
+# mod-player-bot-level-brackets is gone on purpose: mod-playerbots has it built in since
+# 2026-08 (Playerbots.LevelBrackets.*), and the separate module no longer compiles.
+# Step 4 moved it to /mnt/nvme/update-2026-12-aside/.
 # Pieces whose author rewrote history on GitHub, so the move is not a plain step forward.
 REWRITTEN=" modules/mod-rndbot-sync "
 

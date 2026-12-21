@@ -53,8 +53,8 @@ Desk, never in the chat.
 - [ ] Steps 3–11 of #4, one at a time
 
 **Room to-do:**
-- [ ] Javier forgot his game password (12/20): reset with `scripts/reset-password.sh` (on the
-      Pi, same as the repo's copy, no sudo) · on the Home Desk: wow-01
+- [x] Javier forgot his game password (12/20): reset with `scripts/reset-password.sh` (on the
+      Pi, same as the repo's copy, no sudo) · done 12/20 7:25 PM, log OK, Balih back in the game; wow-01 closed
 - [ ] Javier's items about the server and the client (coming through the Chief of Staff)
 - [ ] The windowed-mode note for Troubleshooting (window vanishes under Wine's Wayland driver, 10/07)
 - [ ] Decide whether the guide covers the HD-models exe, or the live launcher goes back to stock

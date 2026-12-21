@@ -629,9 +629,148 @@ running throughout.*
 
 ---
 
+## Part F — The switch (and the way back)
+
+### What this is
+
+Everything new is waiting in the staging folder: programs (Part C), settings (Part D),
+path-finding maps (Part E). This part swaps them in. The realm goes **offline**, the old
+pieces are **moved aside** (never deleted), the new ones take their place, and the new
+server starts. On its first start it **updates your databases** to the new version by
+itself, from the update files in the source folder.
+
+That last part is the one-way door: once the new server has updated the databases, the old
+server can't use them. So the way back is a second script that puts **everything** back:
+programs, settings, maps, the source code, and the databases as they were the moment the
+realm stopped.
+
+[`scripts/update/step7-switch.sh`](https://github.com/jetomev/pi-kognog-azerothcore/blob/main/scripts/update/step7-switch.sh)
+does the switch, in six sections:
+
+1. **Checks, changing nothing**: every staged piece is there, the staged programs report the
+   new version, the live ones are the ones in the rollback kit (Part A), the source code is
+   at the new version, every live settings file has its new one. Any miss stops it here,
+   with the realm still running.
+2. **Stops the realm.**
+3. **Dumps all four databases** with the realm stopped, checks each dump reads cleanly, and
+   keeps a copy with the old pieces. This is the way back.
+4. **Moves the old programs, settings and maps aside** into
+   `/mnt/nvme/update-2026-12-old`, and moves the new ones in.
+5. **Starts the new realm** and watches it until it says `ready`. If it crashes, it stops it
+   (so it doesn't restart in a loop), shows the last lines of its log, and stops.
+6. **Reports** what the new server said: how many database updates it applied, and its
+   version.
+
+[`scripts/update/step7-rollback.sh`](https://github.com/jetomev/pi-kognog-azerothcore/blob/main/scripts/update/step7-rollback.sh)
+is the way back. It checks first that every old piece and every dump is there, and that the
+source folders can go back to the commits in the kit's `versions.txt` (Part A). Then it stops
+the realm, dumps the **failed** databases too (so the cause can be found afterwards), moves
+the new pieces into `/mnt/nvme/update-2026-12-failed-<date>`, puts the old ones back,
+returns the source code and modules to their old commits, reloads the four databases from
+the dumps, and starts the old realm.
+
+⚠ **Don't restart the old server between Part C and this part.** The source folder already
+holds the new code (Part C), and the server reads its database updates from there. An old
+server restarting now would try to apply the new updates to itself.
+
+Both need `sudo`. The realm is down for a few minutes (ours: 2½); plan for half an hour in
+case it needs looking at.
+
+### 1. Copy both scripts to the Pi
+
+**On your desktop**:
+
+```
+scp scripts/update/step7-switch.sh scripts/update/step7-rollback.sh tphome@192.168.1.220:scripts/update/
+```
+
+### 2. Run the switch
+
+**On your desktop** (it logs into the Pi and runs there; `-t` lets `sudo` ask for the
+password):
+
+```
+ssh -t tphome@192.168.1.220 sudo bash /home/tphome/scripts/update/step7-switch.sh
+```
+
+Keep the window open until it finishes. If the connection drops halfway, don't run it
+again: read the log in `/home/tphome/scripts/update/logs/step7-switch-latest.log` first.
+
+### ✅ Checkpoint
+
+Ours, 12/21/2026 (shortened):
+
+```
+== 1. Checks (nothing changes yet)
+  staging: new programs, settings and 3781 map files present
+  staged programs report 020e207d73eb
+  the live programs are the ones in the rollback kit
+  the source code (which holds the database updates) is at 020e207d73eb
+  every live settings file has its new one (level brackets: built in now)
+  realm now: authserver active, worldserver active
+== 2. Stopping the realm
+== 3. Database dump, with the realm stopped (the way back)
+  acore_auth: 24K, reads cleanly
+  acore_characters: 3.4M, reads cleanly
+  acore_world: 76M, reads cleanly
+  acore_playerbots: 18M, reads cleanly
+== 4. Old pieces aside, new pieces in
+  the programs in place are the staged ones (fingerprints match)
+== 5. Starting the new realm
+  authserver up
+  worldserver starting; it brings the databases up to date first (can take a while)
+  ready after 2 min 36 s
+== 6. What the new server said
+  database update files applied: 658
+  >> Auth database is up-to-date! Containing 18 new and 9 archived updates.
+  AzerothCore rev. 020e207d73eb ... (Playerbot branch) ... (worldserver-daemon) ready...
+  Errors.log: 0 lines (Step 9 reads them)
+  realm: authserver active, worldserver active
+OK
+```
+
+The new server's log (`/mnt/nvme/azerothcore-wotlk/env/dist/bin/Server.log`) has one line per
+database; ours applied 12 updates to the characters, 633 to the world and 14 to the bots.
+Find yours **on the Pi**:
+
+```
+grep -A1 "^Updating" /mnt/nvme/azerothcore-wotlk/env/dist/bin/Server.log
+```
+
+### ⚠ If it went wrong
+
+The script always ends by saying whether the realm is up or down.
+
+- **A `STOP` in section 1**: nothing was changed, the realm is still running. The line names
+  what is missing; it is from Parts C–E.
+- **`STOP: the new worldserver crashed while starting`** (or did not get to `ready` in
+  45 minutes): the realm is down; the last lines of the log are printed above the STOP. Go
+  back with the rollback:
+
+  ```
+  ssh -t tphome@192.168.1.220 sudo bash /home/tphome/scripts/update/step7-rollback.sh
+  ```
+
+  It ends with the **old** server's version and `OK`. The failed attempt is kept in
+  `/mnt/nvme/update-2026-12-failed-<date>`, its databases included, for finding the cause.
+- **`STOP: /mnt/nvme/update-2026-12-old already exists`**: a switch already ran. Read its log;
+  if it failed, roll back first.
+- **`Permission denied (publickey)`**: your SSH login to the Pi goes through a name in
+  `~/.ssh/config`; use that name instead of `tphome@192.168.1.220`.
+
+*Proven before it ran on the Pi, on a made-up copy of the Pi on the desktop (the same
+folders, fake programs, fake services and database): a clean switch; a clean rollback
+(programs, settings, maps, source code, modules and databases back); a staged file missing
+(stops in section 1, nothing changed); the new server crashing on start (stops it, says the
+realm is down, prints the rollback); a rollback after that crash; a rollback with a module
+folder changed by hand (stops before touching anything); a second rollback (stops: nothing
+to roll back). On the Pi 12/21/2026: the switch, OK in 3 minutes, 20 bots logged in, error
+log empty. **The rollback has not run on the real Pi**: we didn't need it.*
+
+---
+
 ## Still to come
 
 These parts are written as each one is done and proven:
 
-- **Part F** — The switch, and how to roll back.
 - **Part G** — Re-applying custom database changes, health checks and a play test.

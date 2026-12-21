@@ -55,9 +55,9 @@ Desk, never in the chat.
 - [ ] Add a module pre-compile check to step4-build.sh (both module stops would have shown in seconds).
 - [x] Step 5, our settings onto the new settings files · OK 12/21 00:23. scripts/update/step5-settings.sh measured 4 changes of ours + switched on the built-in level brackets (ranges already identical). New .conf files in the staging etc; live settings untouched.
 - [x] Step 6, the new path-finding maps onto the Pi · OK 12/21 17:43. scripts/update/step6-mmaps.sh copied 3,781 files (6 GB) in 71 s into the staging data/mmaps, every file matched on the Pi, live maps untouched. Failing direction proven: one byte damaged on the Pi → FAILED → re-run sent only that tile → OK. Chapter 11 Part E.
-- [ ] Step 7 note: the old live data/mmaps goes aside too (staged one is 6 GB, old 2.1 GB; 98G free).
-- [ ] Step 7 note: the live etc/modules/mod_player_bot_level_brackets.conf goes aside with the old settings (no module reads it anymore).
-- [ ] Steps 7–11 of #4, one at a time
+- [x] Step 7, the switch · OK 12/21 18:07, realm down 18:04:56 → ready 2 min 36 s after start. scripts/update/step7-switch.sh: dump with realm stopped (in /mnt/nvme/update-2026-12-old/dumps), old bin/etc/mmaps aside in /mnt/nvme/update-2026-12-old, new in. DB updates: chars 12, world 633, bots 14, auth current. Auren's check: NRestarts 0, ports 3724/8085 open, Errors.log 0, 20/20 bots in. Rollback (step7-rollback.sh) proven on the fake Pi only, not run on the real one. Chapter 11 Part F.
+- [ ] Steps 8–11 of #4, one at a time (8: custom SQL back on)
+- [ ] After the play test passes: decide when /mnt/nvme/update-2026-12-{old,aside,stage,kit} can go (move aside, not delete)
 
 **Room to-do:**
 - [x] Javier forgot his game password (12/20): reset with `scripts/reset-password.sh` (on the

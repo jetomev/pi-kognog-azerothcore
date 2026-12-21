@@ -9,6 +9,39 @@ from the text. What is left is optional chapters, modules and upkeep.
 
 ---
 
+## 2026-12-20 · The WOW | Game Server & Client room takes over
+This project now has its own room (opened 12/20/2026 on Javier's word to the Chief of Staff).
+The room owns the game server software (authserver, worldserver, Playerbots, modules, the game
+databases, configs, rebuilds) and the client on the desktop. The Pi itself (hardware, Ubuntu,
+network, disks) stays with the IT Manager room. Questions and steps for Javier go on the Home
+Desk, never in the chat.
+
+**Health check, Sun 12/20/2026 ~7:20 PM (read-only, all green):**
+- Pi `tpgaming01`: up 3 days 9 h; authserver, worldserver and MySQL 8.0.46 all running (realm up
+  since Fri 12/18 06:05). NVMe 15 % used, SD card 10 %, 9.6 GB memory free
+- Server: `mod-playerbots/azerothcore-wotlk` at `ceeb3116e` (2026-07-24) in
+  `/mnt/nvme/azerothcore-wotlk`; modules: playerbots (2026-07-18), player-bot-level-brackets,
+  rndbot-sync, quest-loot-party, solo-lfg, learn-spells, duel-reset. Nothing updated since July
+- Backups: `acore-backup.timer` dumped all four databases at 04:00 today (success, 8 days kept,
+  32 files). IT's off-box copy to tphome01 (restic, `homelab/infra/home/realm-backup/`) ran at
+  04:30 (success); its weekly check ran at 05:30 (success)
+- Client: `~/Games/ChromieCraft_3.3.5a/` present, Wine 11.23 (Staging), menu entry
+  `World_of_Warcraft_Pi5.desktop`. The live `play-wotlk.sh` starts **`Wow-HD.exe`** (an HD-models
+  exe); the guide's copy starts `Wow.exe`. Not a bug, but the guide doesn't cover the HD exe
+
+**Taken over from IT:**
+- [ ] `scripts/pull-backups.sh` (IT's backlog line): it would re-create `~/Backups/tpgaming01-mysql`,
+      archived 12/13. Nothing schedules it, and the realm's off-box copy is now IT's nightly restic
+      job, so this desktop doesn't need it. The guide still teaches it to readers (optional
+      off-box backups chapter), so it stays in the repo. To decide: retire the desktop's own copy
+      in `~/Games/ChromieCraft_3.3.5a/` (move aside), and say in the chapter that a restic job is
+      the stronger option
+
+**Room to-do:**
+- [ ] Javier's items about the server and the client (coming through the Chief of Staff)
+- [ ] The windowed-mode note for Troubleshooting (window vanishes under Wine's Wayland driver, 10/07)
+- [ ] Decide whether the guide covers the HD-models exe, or the live launcher goes back to stock
+
 ## 2026-10-22 · The project's board
 - [x] **A board for this project** (https://claude.ai/artifact/BPy5fEbyJT8hoavuRyrjS5): this TODO as a page beside the chat — calling the project opens it first (mindForge boards, `.board`). Ticks made on the page come back here
 
@@ -33,7 +66,8 @@ from the text. What is left is optional chapters, modules and upkeep.
 
 ## Ideas, not scheduled
 
-- [ ] The realm's backups joining the HomeLab restic chain (off-box copy)
+- [x] The realm's backups joining the HomeLab restic chain (off-box copy) — done by IT on
+      2026-11-02 (`homelab/infra/home/realm-backup/`), seen running 12/20
 - [ ] The client's Hyprland window rule: one general rule for Wine games, instead of a per-machine
       rule (belongs to hypeForge, finding F-40)
 

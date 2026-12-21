@@ -119,12 +119,154 @@ cd /mnt/nvme/update-2026-12-kit && sha256sum -c --quiet SHA256SUMS && echo all f
 
 ---
 
+## Part B — New path-finding maps (on your desktop)
+
+### What this is
+
+Bots and creatures find their way around using **path-finding maps** (`mmaps`): a mesh of
+the walkable ground, built from the `maps` and `vmaps` you extracted in Chapter 01. The
+mesh has a **format version**, and the server only accepts its own. Between July and
+December 2026 the Playerbots core moved from **version 19 to version 20**, so the old
+`mmaps` must be rebuilt with the new code's generator. (The `maps` and `vmaps` did not
+change format; they are reused as they are.)
+
+This is done **on your desktop**, because a desktop builds it many times faster than the Pi.
+Nothing touches the Pi in this part, and the realm keeps running.
+
+### 1. Get the new code, at the exact version you will build on the Pi
+
+**On your desktop.** Pin the same core commit you will build in Part C (ours: `020e207d7`,
+the `Playerbot` branch on 12/15/2026):
+
+```
+mkdir -p ~/azerothcore-update-2026-12 && cd ~/azerothcore-update-2026-12
+```
+
+```
+git clone --filter=blob:none --branch Playerbot https://github.com/mod-playerbots/azerothcore-wotlk.git fork
+```
+
+```
+cd fork && git checkout 020e207d7
+```
+
+Check it is the new format: `grep "define MMAP_VERSION" src/common/Collision/Maps/MapDefines.h`
+should print `20`.
+
+### 2. Build only the map generator
+
+```
+mkdir build && cd build
+```
+
+```
+cmake .. -DTOOLS_BUILD=maps-only -DAPPS_BUILD=none -DSCRIPTS=none -DNOJEM=1 -DCMAKE_BUILD_TYPE=Release
+```
+
+```
+make -j$(nproc) mmaps_generator
+```
+
+Seconds on a 16-core desktop (ours: 17 s). It ends with `Built target mmaps_generator`.
+
+### 3. A fresh workspace with your extracted maps
+
+Copy the `maps` and `vmaps` folders from your Chapter 01 extraction (ours lived in
+`~/azeroth-extract`), plus the new generator and **its** settings file:
+
+```
+mkdir -p ~/azerothcore-update-2026-12/extract && cd ~/azerothcore-update-2026-12/extract
+```
+
+```
+cp -a ~/azeroth-extract/maps ~/azeroth-extract/vmaps .
+```
+
+```
+cp ../fork/build/src/tools/mmaps_generator ../fork/src/tools/mmaps_generator/mmaps-config.yaml .
+```
+
+```
+cp mmaps-config.yaml mmaps-config.upstream.yaml && mkdir mmaps
+```
+
+### 4. Generate
+
+```
+./mmaps_generator --threads $(( $(nproc) - 1 )) 2>&1 | tee ../mmaps-gen.log
+```
+
+About **11 minutes** on 16 cores. It ends with `Finished. MMAPS were built in ...`.
+
+### 5. Rebuild the pieces it skipped
+
+The new default settings trace the ground in much finer detail, and on the busiest pieces
+of the world the mesh goes over the generator's hard limit. It then **skips that piece**
+without failing. Count them:
+
+```
+grep -c "Too many vertices" ../mmaps-gen.log
+```
+
+We had **33**. Give those pieces the older, looser setting with
+[`scripts/update/mmaps-fix-too-big.py`](https://github.com/jetomev/pi-kognog-azerothcore/blob/main/scripts/update/mmaps-fix-too-big.py)
+(copy it from the repository), then run the generator again; it only builds what is missing:
+
+```
+python3 mmaps-fix-too-big.py ../mmaps-gen.log mmaps-config.yaml
+```
+
+```
+./mmaps_generator --threads $(( $(nproc) - 1 )) 2>&1 | tee ../mmaps-gen-2.log
+```
+
+About 20 seconds. Our finished settings file is kept as
+[`scripts/update/mmaps-config-2026-12.yaml`](https://github.com/jetomev/pi-kognog-azerothcore/blob/main/scripts/update/mmaps-config-2026-12.yaml)
+for comparison.
+
+### ✅ Checkpoint
+
+```
+grep -c "Too many vertices" ../mmaps-gen-2.log
+```
+
+prints `0`, and every piece is format 20:
+
+```
+for f in mmaps/*.mmtile; do od -An -tu4 -j8 -N4 "$f"; done | sort | uniq -c
+```
+
+prints a single line: the number of pieces, then `20` (ours: `3683 20`). Compare the count
+with the old set on the Pi (`ls /mnt/nvme/azerothcore-wotlk/env/dist/data/mmaps/*.mmtile | wc -l`,
+ours: 3,682). The new set should have **at least as many**: ours has every old piece plus one
+more, in Utgarde Keep.
+
+Expect the new set to be **about three times bigger** (ours: 6.0 GB, the old one 2.1 GB),
+because of the finer detail. Check you have the room on the Pi's NVMe before Part E.
+
+Last, write down a checksum of every piece, so the copy to the Pi can be checked in Part E:
+
+```
+(cd mmaps && sha256sum *) > mmaps.SHA256SUMS
+```
+
+### ⚠ If it went wrong
+
+- **`Too many vertices!`, and fewer pieces than the old set**: step 5. If you add the
+  overrides by hand, the log prints a piece as `[X,Y]` but the settings file wants `"Y,X"`;
+  get it backwards and the same pieces fail again. See
+  [Troubleshooting](TROUBLESHOOTING.md#chapter-11--updating-the-realm).
+- **The server's log says a piece `was built with generator v19, expected v20`** (or the
+  other way round): the generator came from a different core than the server. Build both
+  from the same commit. (This is the server's own message, read from its code; we did not
+  hit it, because we built both from `020e207d7`.)
+
+---
+
 ## Still to come
 
 These parts are written as each one is done and proven:
 
-- **Part B** — New path-finding maps (the files that keep bots from walking through walls
-  changed format, and must be rebuilt).
 - **Part C** — Downloading and building the new code beside the running server.
 - **Part D** — Carrying your settings over.
 - **Part E** — The switch, and how to roll back.

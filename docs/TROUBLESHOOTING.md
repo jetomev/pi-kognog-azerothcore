@@ -13,7 +13,8 @@ Search this file by the error message. That is how you will arrive here.
 [07 — First boot](#chapter-07--first-boot) ·
 [08 — Client side](#chapter-08--the-client-side) ·
 [09 — Bot party](#chapter-09--your-bot-party) ·
-[10 — Keeping it alive](#chapter-10--keeping-it-alive)
+[10 — Keeping it alive](#chapter-10--keeping-it-alive) ·
+[11 — Updating the realm](#chapter-11--updating-the-realm)
 
 ## How entries are written
 
@@ -946,6 +947,59 @@ sudo systemctl daemon-reload
 
 Test it in the failing direction rather than trusting it — `sudo systemctl restart mysql`,
 wait a minute, then confirm both services are `active` again without you touching them.
+
+**ARM64-specific:** no
+
+---
+
+<a id="chapter-11--updating-the-realm"></a>
+
+## Chapter 11 — Updating the realm
+
+### `No such file or directory` when running a Pi script from the desktop over ssh
+
+**Symptom:**
+```
+bash: /home/jetomev/scripts/update/step1-backup.sh: No such file or directory
+Connection to 192.168.1.220 closed.
+```
+
+**Cause:** The command was `ssh -t tpgaming01 sudo bash ~/scripts/update/step1-backup.sh`.
+The **desktop's** shell replaces an unquoted `~` with the desktop's own home folder *before*
+`ssh` sends the command, so the Pi was asked for a path that only exists on the desktop.
+Nothing ran.
+
+**Fix:** Write the Pi's full path: `ssh -t tpgaming01 sudo bash
+/home/tphome/scripts/update/step1-backup.sh` (or SSH into the Pi first, where `~` is the Pi's
+home).
+
+**ARM64-specific:** no
+
+### `Too many vertices!` while building the path-finding maps (pieces silently missing)
+
+**Symptom:** the generator finishes with exit code 0, but the output contains lines like
+```
+[Map 530] [19,25]:  Too many vertices! 66868 out of 65535!
+```
+and the new `mmaps/` folder has fewer `.mmtile` files than the old one (here 3,650 instead
+of 3,682: 33 pieces missing, across Outland, Northrend, Karazhan, Naxxramas, Blade's Edge
+Arena and more).
+
+**Cause:** Mid-2026 the generator's default `maxSimplificationError` went from `1.8` to
+`0.8`, so the walkable ground is traced in much finer detail (the whole set grows from
+2.1 GB to about 6 GB). On the busiest pieces the mesh passes the hard limit of 65,535
+points, and the generator **skips the piece** instead of failing. Bots and creatures in a
+skipped piece cannot find a path.
+
+**Fix:** Give only the skipped pieces the old value, then run the generator again (it only
+builds what is missing). [`scripts/update/mmaps-fix-too-big.py`](https://github.com/jetomev/pi-kognog-azerothcore/blob/main/scripts/update/mmaps-fix-too-big.py)
+reads the generator output and writes the overrides:
+```
+python3 mmaps-fix-too-big.py generator-output.log mmaps-config.yaml
+```
+Doing it by hand, watch the order: the log prints a piece as `[X,Y]`, but the config's
+`tilesOverrides` key is `"Y,X"`. With the order wrong the overrides are silently ignored
+and the same pieces fail again (we did exactly that once).
 
 **ARM64-specific:** no
 

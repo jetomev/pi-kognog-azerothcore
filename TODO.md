@@ -49,8 +49,9 @@ Desk, never in the chat.
       Found: path-finding maps must be regenerated (mmaps v19 → v20), playerbots settings renamed
 - [x] Javier's go for the plan, in chat 12/20 ("let's go!"); wow-02 closed
 - [x] Step 1, backup and a way back: Balih ran it 12/20 7:48 PM, OK in 38 s; kit at `/mnt/nvme/update-2026-12-kit` (checksums re-checked), restore test 103/103 accounts, 1003/1003 characters; wow-03 closed. Guide chapter 11 started (Part A)
-- [ ] Step 2, new path-finding maps (mmaps v20) built on the desktop · Auren, next
-- [ ] Steps 3–11 of #4, one at a time
+- [x] Step 2, new path-finding maps (mmaps v20) built on the desktop: 3,683 pieces, all v20, 6.0 GB; 33 too-big pieces fixed with `scripts/update/mmaps-fix-too-big.py`. Guide chapter 11 Part B written
+- [ ] Step 3, the new code onto the Pi (download beside the running server, nothing switched) · Auren, waits on Balih's go
+- [ ] Steps 4–11 of #4, one at a time
 
 **Room to-do:**
 - [x] Javier forgot his game password (12/20): reset with `scripts/reset-password.sh` (on the

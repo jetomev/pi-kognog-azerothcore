@@ -37,6 +37,17 @@ Desk, never in the chat.
       in `~/Games/ChromieCraft_3.3.5a/` (move aside), and say in the chapter that a restic job is
       the stronger option
 
+**Update check, 12/20 ~7:35 PM (read-only, compared on GitHub; nothing changed on the Pi):**
+- Core `mod-playerbots/azerothcore-wotlk` (Playerbot branch): **1,978 commits behind** (installed
+  07/24, latest 12/15), with hundreds of database update files among them
+- `mod-playerbots`: **324 behind** (installed 07/18, latest 12/15). These two move together
+- `mod-rndbot-sync`: 10 behind, and has **1 local change** not upstream (check what before any update)
+- `mod-duel-reset` 7 behind (pushed today) · `mod-player-bot-level-brackets` 4 · `mod-quest-loot-party` 1
+- `mod-learn-spells`, `mod-solo-lfg`: up to date
+- Pi system packages: ~40 waiting, none of them MySQL or build tools (that's IT's)
+- [ ] An update plan: backup first, update core + playerbots together, rebuild (about an hour
+      or more on the Pi), let the database updates apply, play-test. A Desk card when ready
+
 **Room to-do:**
 - [ ] Javier forgot his game password (12/20): reset with `scripts/reset-password.sh` (on the
       Pi, same as the repo's copy, no sudo) · on the Home Desk: wow-01

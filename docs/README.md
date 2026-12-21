@@ -21,7 +21,7 @@ Chapters are written **in the order they are performed**, on the real hardware, 
 | 08 | [The client side](08-client-side.md) | ✅ done |
 | 09 | [Your bot party](09-bot-party.md) | ✅ done |
 | 10 | [Keeping it alive](10-keeping-it-alive.md) | ✅ done |
-| 11 | [Updating the realm](11-updating-the-realm.md) | 🚧 being written (Parts A–C done) |
+| 11 | [Updating the realm](11-updating-the-realm.md) | 🚧 being written (Parts A–D done) |
 
 **Optional:** [The bot handbook](optional-bot-handbook.md) · [Adding modules](optional-modules.md) · [Client add-ons](optional-client-addons.md) · [Off-box backups](optional-offbox-backups.md) — done *after* the base realm works.
 

@@ -53,8 +53,9 @@ Desk, never in the chat.
 - [x] Step 3, the new code onto the Pi: `scripts/update/step3-code.sh`, run by Auren 12/20 8:43 PM, OK in 10 s; all six pieces at their pinned versions, old ones tagged `pre-update-2026-12`; realm stayed up. Guide Part C (the code)
 - [x] Step 4, build the new server beside the running one · OK 12/21 00:04, 101 min (130 min across 3 runs). Staged in /mnt/nvme/update-2026-12-stage, rev 020e207d73eb, live programs unchanged. duel-reset re-pinned to 36970cda9, level-brackets dropped (aside in /mnt/nvme/update-2026-12-aside/), both Balih's yes.
 - [ ] Add a module pre-compile check to step4-build.sh (both module stops would have shown in seconds).
-- [ ] Step 5 must switch on `Playerbots.LevelBrackets.*` with our same 9 ranges (built-in default is off).
-- [ ] Steps 5–11 of #4, one at a time
+- [x] Step 5, our settings onto the new settings files · OK 12/21 00:23. scripts/update/step5-settings.sh measured 4 changes of ours + switched on the built-in level brackets (ranges already identical). New .conf files in the staging etc; live settings untouched.
+- [ ] Step 7 note: the live etc/modules/mod_player_bot_level_brackets.conf goes aside with the old settings (no module reads it anymore).
+- [ ] Steps 6–11 of #4, one at a time
 
 **Room to-do:**
 - [x] Javier forgot his game password (12/20): reset with `scripts/reset-password.sh` (on the

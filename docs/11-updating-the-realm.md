@@ -448,12 +448,115 @@ programs; they are switched in Part E.
 two module stops were fixed and the run resumed where it stopped; the finished build
 reports the pinned version, and the running programs kept their fingerprints throughout.*
 
+## Part D — Carrying your settings over (on the Pi, not live yet)
+
+### What this is
+
+Every program and module reads its settings from a `.conf` file in `env/dist/etc`. Each
+one was made in Chapters 5–9 by copying a **default file** (`.conf.dist`) and changing a
+few lines. The new version comes with **new default files**: new settings, new comments,
+some settings renamed. The safe way across is to start from the new default files and
+put **only your own changes** back in, so you get every new default and lose nothing of
+yours.
+
+[`scripts/update/step5-settings.sh`](https://github.com/jetomev/pi-kognog-azerothcore/blob/main/scripts/update/step5-settings.sh)
+does that, for every settings file:
+
+- it **measures** what you changed: every setting in your live `.conf` that differs from
+  the old default file next to it. You don't have to remember what you changed in July;
+- it finds where each one lives in the new default files, following the renames
+  (`mod-playerbots` changed its settings from `AiPlayerbot.` to `Playerbots.`);
+- it **stops, writing nothing,** if any of your changes has no home in the new files, or if
+  there is a settings file it does not know about;
+- it writes the new `.conf` files **into the staging folder** from Part C, beside the new
+  programs. The live settings are fingerprinted before and after, to prove they were not
+  touched.
+
+The level-brackets module is gone (Part C). Its settings move into `mod-playerbots`'s own
+file (`Playerbots.LevelBrackets.*`), with one twist: the built-in one ships switched
+**off**, so the script carries every bracket setting whose value differs from the built-in
+default. For us that was only the on-switch: the ranges were already the same, number for
+number.
+
+No `sudo`. Takes a second.
+
+### 1. Copy the script to the Pi and run it
+
+**On your desktop**:
+
+```
+scp scripts/update/step5-settings.sh tphome@192.168.1.220:scripts/update/
+```
+
+```
+ssh tphome@192.168.1.220 bash /home/tphome/scripts/update/step5-settings.sh
+```
+
+### ✅ Checkpoint
+
+It lists every setting it carried, where it came from, and the old and new defaults, then
+checks each file it wrote. Ours (we changed very little in July):
+
+```
+Our settings, and where they go:
+  worldserver.conf             DataDir = "/mnt/nvme/azerothcore-wotlk/env/dist/data"
+  worldserver.conf             Console.Enable = 0
+  modules/playerbots.conf      Playerbots.MinRandomBots = 20
+  modules/playerbots.conf      Playerbots.MaxRandomBots = 40
+  modules/playerbots.conf      Playerbots.LevelBrackets.Enabled = 1
+
+Left behind on purpose (the level-brackets module is gone, no built-in equivalent):
+  BotLevelBrackets.FullDebugMode = 0
+  BotLevelBrackets.LiteDebugMode = 0
+  BotLevelBrackets.GuildTrackerUpdateFrequency = 600
+
+Check of the files written:
+  ok  modules/playerbots.conf: 897 settings, 3 changed from the new default
+  ok  worldserver.conf: 608 settings, 2 changed from the new default
+  ...
+The live settings in /mnt/nvme/azerothcore-wotlk/env/dist/etc are unchanged (same fingerprints as before).
+OK
+```
+
+Your list will be different if you changed other settings; that is the point of measuring.
+To see the changes yourself, **on the Pi**, compare a new file with its new default
+(one line out, one line in, for each of your settings):
+
+```
+diff /mnt/nvme/update-2026-12-stage/mnt/nvme/azerothcore-wotlk/env/dist/etc/modules/playerbots.conf.dist /mnt/nvme/update-2026-12-stage/mnt/nvme/azerothcore-wotlk/env/dist/etc/modules/playerbots.conf
+```
+
+**Worth knowing before you switch:** a few defaults changed under us, on settings we never
+touched. None of them worried us, but read the list for yours: in `worldserver.conf`,
+`DungeonFinder.OptionsMask` 5 → 7, `DisconnectToleranceInterval` 0 → 60,
+`Channel.RestrictedLfg` 1 → 0; in `playerbots.conf`, `AutoGreaterBlessings` 1 → 2 and the
+odds of each Paladin talent spec. The new features we saw (`ResetBotLevel`, crossrealm
+`Cluster`, `CAIS`) all ship switched off.
+
+### ⚠ If it went wrong
+
+- **`STOP: some of our settings have no home in the new files`**: a setting you changed was
+  renamed or removed upstream. Look it up in the new `.conf.dist` (search for the part of
+  the name after the dot), and add the rename to the `FILES` list in the script, or decide
+  to let it go. Nothing was written.
+- **`STOP: settings files the script does not know`**: you have a module we don't. Add its
+  file to the `FILES` list. Nothing was written.
+- **Running it again** is safe: the earlier result in the staging folder is moved aside as
+  `.conf.before-<date>`, not deleted.
+
+*Proven on a copy of our settings on the desktop before it ran on the Pi: the result
+differs from the new defaults in exactly our five lines; a second run is harmless; a made-up
+change with no home in the new files and a made-up unknown module each stop it with
+nothing written. On the Pi 12/21/2026: OK, the live settings' fingerprints unchanged, both
+services active.*
+
+The new settings go live with the new programs in Part E.
+
 ---
 
 ## Still to come
 
 These parts are written as each one is done and proven:
 
-- **Part D** — Carrying your settings over.
 - **Part E** — The switch, and how to roll back.
 - **Part F** — Re-applying custom database changes, health checks and a play test.

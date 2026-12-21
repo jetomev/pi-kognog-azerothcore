@@ -47,7 +47,7 @@ Desk, never in the chat.
 - Pi system packages: ~40 waiting, none of them MySQL or build tools (that's IT's)
 - [x] The update plan (Javier asked 12/20): `research/2026-12-update-plan.md`, issue #4, 11 steps.
       Found: path-finding maps must be regenerated (mmaps v19 → v20), playerbots settings renamed
-- [ ] **Update, Step 1: backup and a way back** (Javier, sudo) · on the Home Desk: wow-02
+- [ ] Plan ready; Javier's go for Step 1 (backup and a way back) · on the Home Desk: wow-02
 - [ ] Steps 2–11 of #4, one at a time
 
 **Room to-do:**

@@ -322,7 +322,7 @@ Chapter 08 is done when:
 - the client reaches a full login screen through bare Wine,
 - logging in as `BALIH` succeeds (the wrong-password line stops appearing), and
 - you can create a character, enter the world, **move, fight, loot** — proof the maps and
-  the v19 mmaps are correct client-side too.
+  the path-finding maps (v19 then, v20 since [Chapter 11](11-updating-the-realm.md)) are correct client-side too.
 
 Next chapter: summon your bot party.
 

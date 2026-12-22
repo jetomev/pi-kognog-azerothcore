@@ -70,6 +70,8 @@ du -sh /mnt/nvme/azerothcore-wotlk/env/dist/data/*
 ```
 
 You want `dbc` (~87M), `maps` (~295M), `vmaps` (~657M), `mmaps` (~2.1G), `Cameras` (~60K).
+(Maps built with today's code, version 20, are bigger: `mmaps` ~6.0G in 3,781 files. See
+[Chapter 11](11-updating-the-realm.md).)
 
 ### 2. Create the config files
 

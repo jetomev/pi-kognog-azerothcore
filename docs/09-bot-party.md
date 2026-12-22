@@ -97,7 +97,8 @@ authoritative list lives at the
 > random bots you *meet*: `/friend` a bot whose class you like, and later `/invite` it from
 > your friends list — it comes to you (or appears) **as itself, with its real level and
 > gear**, no summoning commands involved. Random bots accept invitations based on level by
-> default (`AiPlayerbot.GroupInvitationPermission = 1` — set it to `2` in `playerbots.conf`
+> default (`AiPlayerbot.GroupInvitationPermission = 1`, named `Playerbots.GroupInvitationPermission`
+> since the [December 2026 update](11-updating-the-realm.md) — set it to `2` in `playerbots.conf`
 > to make them always accept). A very natural way to recruit companions you've actually
 > adventured past.
 

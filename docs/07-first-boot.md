@@ -91,6 +91,16 @@ sed -i 's/^AiPlayerbot.MinRandomBots = .*/AiPlayerbot.MinRandomBots = 20/' playe
 sed -i 's/^AiPlayerbot.MaxRandomBots = .*/AiPlayerbot.MaxRandomBots = 40/' playerbots.conf
 ```
 
+> **Changed since the December 2026 update ([Chapter 11](11-updating-the-realm.md)).** The
+> settings were renamed from `AiPlayerbot.` to `Playerbots.`. If your `playerbots.conf` has
+> `Playerbots.` lines (check with `grep -c '^Playerbots\.' playerbots.conf`), the two lines
+> above change nothing; use these instead:
+
+```
+sed -i 's/^Playerbots.MinRandomBots = .*/Playerbots.MinRandomBots = 20/' playerbots.conf
+sed -i 's/^Playerbots.MaxRandomBots = .*/Playerbots.MaxRandomBots = 40/' playerbots.conf
+```
+
 - ~40 keeps the world feeling alive while leaving the Pi headroom (roughly 10× less load
   than 500).
 - Want it silent and purely your own party? Set `MaxRandomBots = 0`.
@@ -126,6 +136,8 @@ You now have a running realm. Next chapter: point your client at it and walk in.
   database is missing. Create it (Chapter 03, Step 2) and retry.
 - **`MMAP: … generator v20, expected v19`** and bots frozen/failing to move — your mmaps
   were built with upstream's extractor instead of the fork's. Regenerate them with the
-  fork's `mmaps_generator` (Chapter 01 / Troubleshooting).
+  fork's `mmaps_generator` (Chapter 01 / Troubleshooting). Since the December 2026 update
+  the server expects **v20**, so the same message the other way round (`expected v20`) means
+  old maps on a new server ([Chapter 11](11-updating-the-realm.md), Part B).
 - **Import is very slow** — normal on a Pi; the first world import is the long part and
   only happens once.

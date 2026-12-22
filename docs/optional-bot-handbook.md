@@ -101,7 +101,7 @@ sequence for gearing a bot up:
 |---|---|
 | `e [item]` | Equip the linked item. |
 | `ue [item]` | Unequip it. |
-| `autogear` | Bot re-equips the best it owns — quality-capped by `AiPlayerbot.AutoGearQualityLimit` in `playerbots.conf` (this guide sets `3` = up to rare). |
+| `autogear` | Bot re-equips the best it owns — quality-capped by `AiPlayerbot.AutoGearQualityLimit` (`Playerbots.AutoGearQualityLimit` since the [December 2026 update](11-updating-the-realm.md)) in `playerbots.conf` (this guide sets `3` = up to rare). |
 | `outfit ?` | The outfit system: save gear sets (`outfit tank +[item]…`), then `outfit tank equip` / `replace` / `update`. |
 
 Remember the Chapter 09 distinction: **addclass/random bots auto-gear on their own;

@@ -103,6 +103,13 @@ git clone --depth 1 --branch Playerbot https://github.com/mod-playerbots/azeroth
 > server** keeps the versions matched. (This is the fork we clone again on the Pi in
 > Chapter 04; here we only need it on the desktop to build the extractors.)
 
+> **Changed since the December 2026 update ([Chapter 11](11-updating-the-realm.md)).** The fork has since moved to **v20** too, so today's fork builds v20 maps and runs v20
+> maps: the rule (tools from the same fork as the server) still holds, only the number
+> changed. Building today's maps hit one new problem, a few pieces too big to load, and
+> [Chapter 11, Part B](11-updating-the-realm.md#part-b-new-path-finding-maps-on-your-desktop)
+> shows how we fixed it. The v20 maps are also bigger: 3,781 files, about 6 GB, against the
+> table below.
+
 Configure a **tools-only** build. Two flags matter and are not obvious:
 
 ```

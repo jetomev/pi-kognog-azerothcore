@@ -98,7 +98,7 @@ installed together in one build using the pattern above and verified live on
 **removed** for eating quest items, and the investigation it triggered brought in
 `mod-quest-loot-party` — the full story is below and in
 [TROUBLESHOOTING](TROUBLESHOOTING.md#a-collect-x-items-quest-never-advances--the-drops-dont-exist).
-The current roster of six: all server-side only — nothing to install on any player's
+The roster of six (five since December 2026, when level brackets moved into Playerbots itself, [Chapter 11](11-updating-the-realm.md)): all server-side only — nothing to install on any player's
 client — and none conflict with each other or with Playerbots.
 
 | Module | What it does / why we added it |
@@ -107,7 +107,7 @@ client — and none conflict with each other or with Playerbots.
 | [`mod-solo-lfg`](https://github.com/azerothcore/mod-solo-lfg) | Lets a solo player use the Dungeon Finder. **Verified:** solo queue accepted where the stock client refuses. |
 | [`mod-duel-reset`](https://github.com/azerothcore/mod-duel-reset) | Resets cooldowns/HP/mana around duels — fair, endless family duels. |
 | [`mod-quest-loot-party`](https://github.com/pangolp/mod-quest-loot-party) | Every party member gets their **own copy** of quest item drops. Without it, quest items are dealt round-robin to ONE member per corpse — and since bots share your quests, a 5-member bot party starves your counters. **Verified:** armbands for everyone, bots in party. (Added 2026-08-02.) |
-| [`mod-player-bot-level-brackets`](https://github.com/DustinHendrickson/mod-player-bot-level-brackets) | Keeps the random-bot population spread across level ranges instead of drifting to 80 — the world stays alive at every level. Applied its own SQL on first boot (`bot_level_brackets_guild_tracker`). Effect is observed over days, not minutes. |
+| [`mod-player-bot-level-brackets`](https://github.com/DustinHendrickson/mod-player-bot-level-brackets) | Keeps the random-bot population spread across level ranges instead of drifting to 80 — the world stays alive at every level. Applied its own SQL on first boot (`bot_level_brackets_guild_tracker`). Effect is observed over days, not minutes. **Since the December 2026 update this is built into `mod-playerbots` itself** (`Playerbots.LevelBrackets.Enabled = 1`) and the separate module is gone: [Chapter 11](11-updating-the-realm.md), Parts C and D. |
 | [`mod-rndbot-sync`](https://github.com/Yuof/mod-rndbot-sync) | Caps bot max level at the highest *real* player online — the bot world grows **with** the family instead of ahead of it. Also observational. |
 
 Install notes from the live run:
@@ -214,7 +214,7 @@ Worth knowing about, from outside the original shortlist:
 | Module | What it does | Notes |
 |---|---|---|
 | [`mod-individual-progression`](https://github.com/ZhengPeiRu21/mod-individual-progression) | **Per-character** Vanilla→TBC→WotLK progression | Not under the azerothcore org (ZhengPeiRu21's repo); very active, widely run *with* Playerbots, and has config hooks for autobalance/transmog/ah-bot. An excellent solo-campaign pick. Pairs with the AtlasLoot build on the [client add-ons](optional-client-addons.md) page. |
-| [`mod-player-bot-level-brackets`](https://github.com/DustinHendrickson/mod-player-bot-level-brackets) | Controls the random-bot **level distribution** | ✅ **Installed** (Wave 1 Batch A, above) together with its sibling [`mod-rndbot-sync`](https://github.com/Yuof/mod-rndbot-sync). |
+| [`mod-player-bot-level-brackets`](https://github.com/DustinHendrickson/mod-player-bot-level-brackets) | Controls the random-bot **level distribution** | ✅ Installed in July (Wave 1 Batch A, above); **built into `mod-playerbots` since December 2026** ([Chapter 11](11-updating-the-realm.md)). Sibling: [`mod-rndbot-sync`](https://github.com/Yuof/mod-rndbot-sync). |
 | [`mod-ale`](https://github.com/azerothcore/mod-ale) | Lua scripting engine (AzerothCore Lua Engine) | **Renamed** — `mod-eluna` now redirects here; use the new name. For writing your own scripted content. |
 | [`mod-arac`](https://github.com/heyitsbench/mod-arac) | All races, all classes | Lives at `heyitsbench/mod-arac` (not the org); needs a client-side patch, so it's a bigger commitment. |
 

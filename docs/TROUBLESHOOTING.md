@@ -598,6 +598,51 @@ Tested on Hyprland 0.56.2, Wine 11.18 (Staging) with DXVK, NVIDIA RTX 3060. On *
 
 ---
 
+### The game opens small and blurry, and the mouse does nothing
+
+**Symptom:** On Sway with Wine's Wayland driver, the game starts full-screen but not at the
+screen's own resolution (blurry, stretched), and the mouse can't turn the camera, move the
+character or click the menus. The game's own `Logs/gx.log` says:
+
+```
+ValidateFormatMonitor(): invalid refresh rate 0, set to 60
+CGxDeviceD3d::DeviceSetFormat():
+	Format 1024 x 768 @ 60 Fullscreen, ArgbX888, Ds24X, multisample 8
+```
+
+**Cause:** The game's settings file (`WTF/Config.wtf`) had dropped from the screen's own size
+(`2560x1440` at `144`) to `1024x768` at `60`. Under Wine's Wayland driver a full-screen mode
+smaller than the screen is only pretended (the picture is stretched), and the pointer stops
+lining up with the game. How the setting got changed we don't know: the client had not run
+for weeks, and Wine was updated several times in between. The `refresh rate 0` line hints
+that the game once read the screen wrong and fell back to its safe size.
+
+**Fix:** Put your screen's own resolution and refresh rate back in `WTF/Config.wtf` (game
+closed first; keep a copy of the file):
+
+```
+cp ~/Games/ChromieCraft_3.3.5a/WTF/Config.wtf ~/Games/ChromieCraft_3.3.5a/WTF/Config.wtf.bak
+```
+
+then change these two lines to your screen's numbers:
+
+```
+SET gxResolution "2560x1440"
+SET gxRefresh "144"
+```
+
+Not sure what your screen runs at? On Sway, `swaymsg -t get_outputs` shows it under
+`current_mode`. Start the game again; its `Logs/gx.log` should now say
+`Format 2560 x 1440 @ 144 Fullscreen`.
+
+Seen and fixed 2026-12-21 (Sway 1.12, Wine 11.23 Staging, DXVK 3.0.2, NVIDIA RTX 3060): at
+1024×768 the mouse did nothing; with only those two lines changed, full screen and the mouse
+worked, and a full play session followed.
+
+**ARM64-specific:** no (a desktop/Wine issue, unrelated to the server)
+
+---
+
 ### Wine floods the terminal with `unknown message type 3` (and `winediag` fixme's)
 
 **Symptom:** Launching `Wow.exe` fills the terminal with thousands of lines like:

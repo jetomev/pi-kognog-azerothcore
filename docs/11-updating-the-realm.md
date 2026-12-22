@@ -981,8 +981,68 @@ nightly backup timer: still set for 04:00
 
 ---
 
+## Part I — The play test
+
+### What this is
+
+Everything so far was read from logs. This part is the one that counts: you log in and
+play. Four things to see with your own eyes, because no log shows them:
+
+1. Your bot party **follows** you.
+2. The bots **fight** with you.
+3. A **quest item drops** (any quest that has you loot something from a creature).
+4. The bots walk **around** walls and buildings, not through them: that is the new
+   path-finding maps from Parts A and E at work. A town or a cave shows it best.
+
+Ten or fifteen minutes is enough. Nothing on the server changes.
+
+### 1. Play
+
+**On your desktop**, start the game the way Chapter 08 set it up:
+
+```
+~/Games/ChromieCraft_3.3.5a/play-wotlk.sh
+```
+
+### 2. Read the logs afterwards
+
+**On the Pi**, the same checks as Part H, now with a real session behind them:
+
+```
+cd /mnt/nvme/azerothcore-wotlk/env/dist/bin
+systemctl show azerothcore-worldserver -p NRestarts
+sort Errors.log | uniq -c
+grep -ciE "mmap|navmesh" Server.log Errors.log Playerbots.log
+```
+
+`NRestarts=0`, no new lines in `Errors.log`, and `0` path-finding complaints.
+
+`Playerbots.log` will have many lines ending in `FAILED` (`A:follow - FAILED`,
+`Can cast spell failed`). That is the bots thinking out loud: an action they considered and
+skipped because it didn't apply right then. The old server wrote the same lines; ours had
+about ten times more of them before the update.
+
+### ✅ Checkpoint
+
+Ours, 12/21/2026: Balih played about 20 minutes (8:10 to 8:32 PM) with his bot party, who
+fought the Stonetusk Boars of Elwynn Forest with him. They followed, fought, a quest item dropped, they walked around walls. His words: *"yeap, all
+good!"* Afterwards, on the Pi: `NRestarts=0` on both services, `Errors.log` still the same
+2 old lines, 0 path-finding complaints, 0 errors in `Server.log`.
+
+### ⚠ If it went wrong
+
+- **The game opens small and blurry, and the mouse does nothing.** That is the client, not
+  the update: it happened to us, and the fix is two lines in the game's settings file.
+  See [Troubleshooting](TROUBLESHOOTING.md#the-game-opens-small-and-blurry-and-the-mouse-does-nothing).
+- **The bots walk through walls**, or stand still when you move: the path-finding maps are
+  not being used. Re-check Part H step 5, and that Part E's copy holds 3,781 files.
+- **No quest item drops after many kills**: check Part G's floor is in place (its script
+  says `already in place` when run again, and changes nothing).
+- **Something is badly wrong and you want the old realm back**: Part F's rollback script.
+  Run it before you clean anything up; it needs the old pieces kept aside.
+
+---
+
 ## Still to come
 
-These parts are written as each one is done and proven:
-
-- **Part I** — The play test.
+- **Part J** — Cleaning up: the old pieces kept aside during the update, and when they can go.

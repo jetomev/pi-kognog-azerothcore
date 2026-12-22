@@ -30,7 +30,7 @@ This one is different in two ways:
 
 ### **→ [Read the guide](https://jetomev.github.io/pi-kognog-azerothcore/)** ←
 
-All eleven chapters (00–10), the optional extras, troubleshooting, and Q&A live on the guide site — with a navigation menu, per-page step index, and search. From bare metal to a realm that boots itself, backs itself up, and hosts your bot party.
+All eleven chapters (00–10), Chapter 11 on updating a running realm (proven on a real update, December 2026), the optional extras, troubleshooting, and Q&A live on the guide site — with a navigation menu, per-page step index, and search. From bare metal to a realm that boots itself, backs itself up, and hosts your bot party, and then stays up to date.
 
 *(The same content is browsable in-repo under [`docs/`](docs/README.md), and every script and systemd unit ships in [`scripts/`](scripts) and [`systemd/`](systemd).)*
 

@@ -1,8 +1,10 @@
 # <img src="assets/icons/license.png" class="nk-title-icon" alt=""> Chapter 11 — Updating the realm
 
-> 🚧 **Being written as we do it.** This chapter follows a real update of this realm, done in
-> December 2026 after five months without one. Each part goes in only after it ran on the Pi
-> and worked. Parts not written yet are listed at the end. Progress is tracked in
+> ✅ **Done, December 2026.** This chapter follows a real update of this realm, done
+> December 20–21, 2026, after five months without one. Every part went in only after it ran
+> on the Pi and worked, and the realm passed its play test on the new version. One part is
+> left on purpose: the clean-up (Part J) waits a week, so that the way back stays one command
+> away while the new version proves itself. The whole story is in
 > [issue #4](https://github.com/jetomev/pi-kognog-azerothcore/issues/4).
 
 AzerothCore, the Playerbots module and the other modules all keep moving. Bug fixes, better
@@ -1045,4 +1047,11 @@ good!"* Afterwards, on the Pi: `NRestarts=0` on both services, `Errors.log` stil
 
 ## Still to come
 
-- **Part J** — Cleaning up: the old pieces kept aside during the update, and when they can go.
+- **Part J — Cleaning up** (planned for December 28, 2026, a week after the switch). The
+  update left about 2.5 GB beside the realm in `/mnt/nvme/update-2026-12-*`: the old
+  programs, the old path-finding maps, the old settings, and copies of the databases from
+  before the update. Until Part J, **keep all of it**: the rollback in Part F needs it, and
+  the old maps exist nowhere else. The plan for that day: keep the "before" database copies,
+  the old settings and the version list for good (about 100 MB, because the nightly backup
+  forgets anything older than 8 days), and remove the rest, only if the realm is up and
+  steady on the new version. It goes in here once it has run.

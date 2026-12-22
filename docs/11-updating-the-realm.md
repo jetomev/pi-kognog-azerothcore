@@ -859,8 +859,130 @@ undo file is in the guide as `sql/custom/rollback_quest_drop_floor_20261221.sql`
 
 ---
 
+## Part H — Health checks
+
+### What this is
+
+The server is up; this part asks it how it is doing before you log in. Five questions, all
+answered by reading, nothing changed and nothing restarted: is it the new version, are both
+services steady, what went into the error log, are the bots online, and did the path-finding
+maps load without complaint. Give the server **ten minutes** after its last start first: some
+complaints only show up once the world starts loading areas, and the bots log in over the
+first minutes.
+
+All of this runs **on the Pi**, without `sudo`. The logs live with the programs:
+
+```
+cd /mnt/nvme/azerothcore-wotlk/env/dist/bin
+```
+
+### 1. The version
+
+```
+./worldserver --version
+```
+
+It should print the new revision, the one Part B pinned (ours: `AzerothCore rev.
+020e207d73eb ... (Playerbot branch)`). Run `./authserver --version` too; same revision.
+
+### 2. Both services, steady
+
+```
+systemctl show azerothcore-worldserver azerothcore-authserver -p ActiveState,NRestarts
+```
+
+Both `ActiveState=active` and both `NRestarts=0`. A number above 0 means the server crashed
+and systemd started it again: the realm *looks* up, but something is wrong. Read
+`Server.log`'s last lines before going on.
+
+### 3. The error log, compared with the old one
+
+```
+sort Errors.log | uniq -c
+```
+
+An empty error log is not the goal; AzerothCore always has a few complaints about its own
+world data. The question is **whether the update brought new ones**. The old server's error
+log was moved aside with the old programs in Part F; compare them:
+
+```
+sort /mnt/nvme/update-2026-12-old/bin/Errors.log | uniq -c
+```
+
+Ours: the new log had **2 lines**, the old one **36**. The two new lines (a creature in
+the Ghostlands, *Eye of Dar'Khan*, without a patrol path) were already in the old log, word
+for word. The other 34, scripted creatures trying to say a line of text that doesn't exist,
+are gone: fixed upstream in the five months between. Nothing new.
+
+Then the general log, for anything that says error, failure or warning:
+
+```
+grep -icE "error|fail|warn|crash" Server.log
+```
+
+Ours: `0`.
+
+### 4. The bots
+
+```
+grep "logged in" Playerbots.log | tail -1
+```
+
+Ours: `36/36 Bot Mumti logged in`, every bot the server picked came online. How many it
+picks changes at every start, somewhere between the two numbers in
+`../etc/modules/playerbots.conf` (`Playerbots.MinRandomBots = 20`,
+`Playerbots.MaxRandomBots = 40`): the old server had picked 28 at its last start, the new
+one 20 at its first and 36 after Part G's restart. Anything inside that range, all logged
+in, is the bot count as before.
+
+### 5. The path-finding maps
+
+The maps from Parts A and E are read when the world needs them, and they only show up in the
+logs when something is wrong (`MMAP` lines, or a version that does not match). So the check is
+that they are switched on and that nothing complained:
+
+```
+grep -nE "^MoveMaps.Enable|^vmap.enableLOS" ../etc/worldserver.conf
+grep -ciE "mmap|navmesh" Server.log Errors.log Playerbots.log
+```
+
+You should see `MoveMaps.Enable = 1` and `vmap.enableLOS = 1`, then `0` for each log.
+Whether the bots really walk *around* walls is something only playing shows: that is the
+play test, next.
+
+### ✅ Checkpoint
+
+Ours, 12/21/2026, 7 minutes after Part G's restart:
+
+```
+worldserver / authserver: AzerothCore rev. 020e207d73eb (Playerbot branch)
+both services: active, NRestarts=0, ports 3724 and 8085 listening
+Errors.log: 2 lines (both in the old log too; the old log had 36)
+Server.log: 0 lines with error, fail, warn or crash
+bots: 36/36 logged in (range 20–40; the old server had 28)
+path-finding maps: switched on, 3,781 files in place, 0 complaints
+the Pi: 7.3 of 15 GB memory in use, load about 1.1, 92 GB free on the NVMe
+nightly backup timer: still set for 04:00
+```
+
+### ⚠ If it went wrong
+
+- **`NRestarts` above 0**: the server is crashing and coming back. `Server.log` is rewritten
+  at every start, so it shows the *last* start; `journalctl -u azerothcore-worldserver -n 50`
+  shows the crash. If it keeps happening, Part F's rollback script puts the old realm back.
+- **New lines in `Errors.log`** that the old log doesn't have: note the creature or quest
+  they name. One odd creature is not a reason to roll back; play the area it is in during
+  the play test and see whether it matters.
+- **`MMAP` lines in the logs**, especially about a version: the maps from Part A don't match
+  the server. Check that Part E's copy finished (3,781 files in `../data/mmaps`) and that the
+  maps were made with the *new* core's `mmaps_generator`.
+- **Fewer bots than `MinRandomBots`**: wait ten minutes, they log in over time. Still short?
+  Read `Playerbots.log` for the bots that did not make it.
+
+---
+
 ## Still to come
 
 These parts are written as each one is done and proven:
 
-- **Part H** — Health checks and a play test.
+- **Part I** — The play test.

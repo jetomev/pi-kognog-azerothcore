@@ -56,7 +56,8 @@ Desk, never in the chat.
 - [x] Step 5, our settings onto the new settings files · OK 12/21 00:23. scripts/update/step5-settings.sh measured 4 changes of ours + switched on the built-in level brackets (ranges already identical). New .conf files in the staging etc; live settings untouched.
 - [x] Step 6, the new path-finding maps onto the Pi · OK 12/21 17:43. scripts/update/step6-mmaps.sh copied 3,781 files (6 GB) in 71 s into the staging data/mmaps, every file matched on the Pi, live maps untouched. Failing direction proven: one byte damaged on the Pi → FAILED → re-run sent only that tile → OK. Chapter 11 Part E.
 - [x] Step 7, the switch · OK 12/21 18:07, realm down 18:04:56 → ready 2 min 36 s after start. scripts/update/step7-switch.sh: dump with realm stopped (in /mnt/nvme/update-2026-12-old/dumps), old bin/etc/mmaps aside in /mnt/nvme/update-2026-12-old, new in. DB updates: chars 12, world 633, bots 14, auth current. Auren's check: NRestarts 0, ports 3724/8085 open, Errors.log 0, 20/20 bots in. Rollback (step7-rollback.sh) proven on the fake Pi only, not run on the real one. Chapter 11 Part F.
-- [ ] Steps 8–11 of #4, one at a time (8: custom SQL back on)
+- [x] Step 8, quest-drop floor back on · OK 12/21 18:59. scripts/update/step8-quest-drops.sh: 1 row of 6,488 quest drops was below 60% (Scourge Curio 42108 from Flesheating Ghoul 31346, 33% since upstream 2026_11_19_04), raised; trial-then-commit; worldserver restarted, ready in 72 s, Errors.log 0. Undo: sql/custom/rollback_quest_drop_floor_20261221.sql; whole loot tables in /mnt/nvme/update-2026-12-old/quest-drops. Proven on a stub DB only (a real MySQL test on the desktop was blocked). Chapter 11 Part G.
+- [ ] Steps 9–11 of #4, one at a time (9: health checks, Errors.log, bots)
 - [ ] After the play test passes: decide when /mnt/nvme/update-2026-12-{old,aside,stage,kit} can go (move aside, not delete)
 
 **Room to-do:**

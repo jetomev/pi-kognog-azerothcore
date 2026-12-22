@@ -769,8 +769,98 @@ log empty. **The rollback has not run on the real Pi**: we didn't need it.*
 
 ---
 
+## Part G — Our own database changes, back on top
+
+### What this is
+
+The new server's first start (Part F) ran hundreds of world-database updates. Some of them
+rewrite loot tables, so any change you made to the world database yourself can be quietly
+carried away. Ours is the **quest-item drop floor** from [`sql/custom/`](https://github.com/jetomev/pi-kognog-azerothcore/tree/main/sql):
+every quest item that dropped less than 60% of the time drops 60% of the time. If you made
+no changes of your own, skip this part.
+
+[`scripts/update/step8-quest-drops.sh`](https://github.com/jetomev/pi-kognog-azerothcore/blob/main/scripts/update/step8-quest-drops.sh)
+puts it back, carefully:
+
+1. **counts** the quest drops below 60% now, changing nothing. If there are none, it stops
+   there: the floor is already in place;
+2. **saves the way back first**: both loot tables whole, and a new undo file with the exact
+   current chance of every row it is about to raise. The old undo file doesn't describe
+   today's values any more (`sql/README.md` warns about this);
+3. **tries the floor in a transaction and throws it away**, then applies it for real only
+   if the trial raised exactly the rows it counted and left none below 60%;
+4. **restarts the worldserver** so it loads the new chances (with the console off,
+   Chapter 10, there is no `.reload` without logging in as a GM). The realm blinks for about
+   a minute: make sure nobody is playing.
+
+It uses the guide's own `quest_drop_floor_60.sql`, copied next to it. `sudo`, because it
+logs into MySQL as root.
+
+### 1. Copy the script and the SQL file to the Pi
+
+**On your desktop**:
+
+```
+scp scripts/update/step8-quest-drops.sh sql/custom/quest_drop_floor_60.sql tphome@192.168.1.220:scripts/update/
+```
+
+### 2. Run it
+
+**On your desktop**:
+
+```
+ssh -t tphome@192.168.1.220 sudo bash /home/tphome/scripts/update/step8-quest-drops.sh
+```
+
+### ✅ Checkpoint
+
+Ours, 12/21/2026:
+
+```
+== 1. Measure (nothing changes yet)
+  creature_loot_template: 1 quest drops below 60% (of 5726 quest drops)
+  gameobject_loot_template: 0 quest drops below 60% (of 762 quest drops)
+== 2. The way back, written before anything changes
+  both loot tables, whole: /mnt/nvme/update-2026-12-old/quest-drops/loot-tables-before-20261221-185815.sql.gz (1.3M)
+  rollback, one line per row to be raised: ... (1 rows)
+== 3. Apply the floor (a trial first, kept only if the counts agree)
+  trial: 1 rows would rise to 60%, 0 would stay below
+  creature_loot_template: 1 raised to 60%, 0 left below
+  gameobject_loot_template: 0 raised to 60%, 0 left below
+== 4. Restart the worldserver so it loads the new chances
+  ready after 72 s
+  realm: authserver active, worldserver active
+OK
+```
+
+One row, out of 6,488 quest drops. Five months of updates had carried away almost nothing:
+the one was the **Scourge Curio** from the **Flesheating Ghoul** in Icecrown, set to 33% by
+an upstream fix in November. Your count depends on how long you waited between updates;
+the script doesn't care whether it is 1 or 1,600.
+
+### ⚠ If it went wrong
+
+- **`STOP: ... quest_drop_floor_60.sql is missing`**: copy it next to the script (step 1).
+  Nothing was changed.
+- **`STOP: the trial does not match the count`**: something else is changing the loot
+  tables, or the SQL file was edited. Nothing was kept; paste the log to someone who can
+  read it before trying again.
+- **`STOP: the worldserver did not get to "ready..."`**: the floor is in, the server didn't
+  come back. The way back is printed (`sudo mysql acore_world < .../rollback_...sql`);
+  then start the server again with `sudo systemctl start azerothcore-worldserver` and read
+  `Errors.log`.
+
+*Proven on a made-up database on the desktop before it ran on the Pi: a clean run, the floor
+already in place (nothing changed), a trial that raised too many rows, a trial that left
+rows below 60% (both stopped with nothing kept), a floor that did not take, a server that
+did not come back, and the SQL file missing. Not run against a real MySQL on the desktop.
+On the Pi 12/21/2026: OK, one row raised, the server back in 72 s, error log empty. The
+undo file is in the guide as `sql/custom/rollback_quest_drop_floor_20261221.sql`.*
+
+---
+
 ## Still to come
 
 These parts are written as each one is done and proven:
 
-- **Part G** — Re-applying custom database changes, health checks and a play test.
+- **Part H** — Health checks and a play test.

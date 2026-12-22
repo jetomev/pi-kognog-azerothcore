@@ -21,6 +21,7 @@ it does, why we did it, and how to undo it.
 |---|---|
 | `custom/quest_drop_floor_60.sql` | The change. Raises every quest-required drop below 60% up to 60%. |
 | `custom/rollback_quest_drop_floor_20260810.sql` | The undo. Restores every affected row to its original Blizzlike value. |
+| `custom/rollback_quest_drop_floor_20261221.sql` | The undo for the re-apply after the December 2026 update (Chapter 11, Part G): one row. |
 
 **The ruling behind it** (Balih, 2026-08-10):
 
@@ -88,6 +89,11 @@ mysql -u <user> -p < custom/rollback_quest_drop_floor_20260810.sql
 > longer describes what you overwrote. **Regenerate the rollback before every
 > re-apply**, by capturing the current values of the rows the floor is about to
 > touch. A stale rollback is worse than none, because it looks like a safety net.
+>
+> After an update, `scripts/update/step8-quest-drops.sh` does exactly that: it writes the
+> new undo file first, then re-applies the floor (Chapter 11, Part G). To undo **everything**,
+> apply the undo files newest first; a row an upstream update changed in between keeps
+> the newer value.
 
 ---
 

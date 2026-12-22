@@ -8,6 +8,8 @@ repo_name: jetomev/pi-kognog-azerothcore
 edit_uri: ""
 
 docs_dir: docs
+exclude_docs: |
+  DONE-*.md
 
 theme:
   name: material

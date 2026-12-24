@@ -12,7 +12,7 @@ client; the Pi's hardware, Ubuntu and network stay with the IT Manager room.
 ---
 
 ## Next
-- [ ] **On or after Dec 28:** clean up the update leftovers (#5, Desk card wow-04). Balih's yes 12/21: keep the pre-update dumps, old etc and versions for good (~100 MB, one folder), remove the old bin, old v19 mmaps (exist nowhere else) and duplicates (~2.4 GB); script gated on the realm up and steady on 020e207d73eb. Also the desktop's 8.3 GB ~/azerothcore-update-2026-12 (keep logs, too-big list). Then Chapter 11 Part J.
+- [ ] **On or after Dec 28:** clean up the update leftovers (#5, Desk card wow-04). Balih's yes 12/21: keep the pre-update dumps, old etc and versions for good (~100 MB, one folder), remove the old bin, old v19 mmaps (exist nowhere else) and duplicates (~2.4 GB); script gated on the realm up and steady on 020e207d73eb. Also the desktop's 8.3 GB ~/azerothcore-update-2026-12 (keep logs, too-big list). Then Chapter 11 Part J. **Dec 24:** Balih said go on the Desk; held to the 28th, as the card promised. `scripts/update/step11-cleanup.sh` is written, tested on a made-up copy (it refuses when it should), and its look-only run passed on the Pi; the real run has not happened. It refuses before Dec 28. The desktop part is still by hand.
 - [ ] **(#6) Voice packs for Outland and Northrend (client), installed 12/24, not heard in the game yet.**
       `AI_VoiceOverData_TBC` and `AI_VoiceOverData_Wrath` sit beside the Vanilla pack; downloads matched
       GitHub's checksums. The TBC pack ships 5 broken clips (quests 6502, 8325, 8476, 9677, 10024) and

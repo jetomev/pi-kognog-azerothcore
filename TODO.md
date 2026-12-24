@@ -13,7 +13,26 @@ client; the Pi's hardware, Ubuntu and network stay with the IT Manager room.
 
 ## Next
 - [ ] **On or after Dec 28:** clean up the update leftovers (#5, Desk card wow-04). Balih's yes 12/21: keep the pre-update dumps, old etc and versions for good (~100 MB, one folder), remove the old bin, old v19 mmaps (exist nowhere else) and duplicates (~2.4 GB); script gated on the realm up and steady on 020e207d73eb. Also the desktop's 8.3 GB ~/azerothcore-update-2026-12 (keep logs, too-big list). Then Chapter 11 Part J.
-- [ ] Add a module pre-compile check to step4-build.sh (both module stops would have shown in seconds).
+- [ ] **Voice packs for Outland and Northrend (client), installed 12/24, not heard in the game yet.**
+      `AI_VoiceOverData_TBC` and `AI_VoiceOverData_Wrath` sit beside the Vanilla pack; downloads matched
+      GitHub's checksums. The TBC pack ships 5 broken clips (quests 6502, 8325, 8476, 9677, 10024) and
+      outranks Wrath, so those 5 lines are switched off in its `sound_length_table.lua` and Wrath's copy
+      should play (original kept in the client folder as `AI_VoiceOverData_TBC-sound_length_table.lua.orig`).
+      Test: a new Blood Elf, first quest = Wrath voice, turning it in = TBC voice. The Wrath pack also
+      holds every quest line of the TBC pack: compare the voices, maybe TBC isn't needed (1.8 GB)
+- [ ] **Then CompactRaidFrame 1.14 + `!!!ClassicAPI` 1.34 (client):** both zips opened and look clean,
+      not installed; one add-on at a time
+- [ ] **Server batch: `mod-aoe-loot` + `mod-ah-bot-plus`**, go-ahead 12/24. Both pass the pre-check
+      against core 020e207d7; the auction bot's needed core commit `3f46e05` is in. Not built, not run.
+      Decide in the same build: `mod-multibot-bridge` (the MultiBot add-on needs it) and the newer
+      `mod-duel-reset` (04cabd87). Watch: aoe-loot changed a lot on 12/22-23, test it with bots and
+      quest items beside quest-loot-party; ah-bot-plus needs a regular, never-played character, and
+      its default of 15,000 items per auction house is a lot for a Pi, start lower
+- [ ] **After that batch is proven:** `mod-transmog` (passes the pre-check), then the client's MultiBot
+      and Auctionator
+- [ ] **`mod-individual-progression`: talk first**, not a quick add
+- [ ] Pre-check script written: `scripts/update/precheck-modules.sh` (4 modules in 75 s; it catches the
+      retired level-brackets module with the real error). Left: call it from `step4-build.sh`
 
 ## Room to-do
 - [ ] Javier's items about the server and the client (coming through the Chief of Staff)
@@ -28,9 +47,6 @@ client; the Pi's hardware, Ubuntu and network stay with the IT Manager room.
       the stronger option
 
 ## Next up (guide)
-- [ ] **Server Batch B: `mod-ah-bot-plus`** (NathanHandley). Check the fork carries AzerothCore
-      commit `3f46e05` or later first; it needs a regular (non-bot) character as the auction-house
-      character; only ever one auction-house module
 - [ ] **Bot population experiment** (40 / ~200 / 500 bots, and how combat feels at each) → a
       "choosing your world's population" note in the guide
 - [ ] **Optional chapter: Remote Play — Sharing the Realm** (Tailscale node sharing, client

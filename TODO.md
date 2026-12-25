@@ -32,7 +32,8 @@ client; the Pi's hardware, Ubuntu and network stay with the IT Manager room.
       and Auctionator
 - [ ] **`mod-individual-progression`: talk first**, not a quick add
 - [ ] Pre-check script written: `scripts/update/precheck-modules.sh` (4 modules in 75 s; it catches the
-      retired level-brackets module with the real error). Left: call it from `step4-build.sh`
+      retired level-brackets module with the real error). Left: call it from `step4-build.sh`.
+      Its four test copies are still in `~/precheck` on the Pi, to delete after the server batch (#7)
 
 ## Room to-do
 - [ ] Javier's items about the server and the client (coming through the Chief of Staff)

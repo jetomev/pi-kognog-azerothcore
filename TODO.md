@@ -19,10 +19,9 @@ answered by number. Nothing here moves until he calls.*
       It keeps the pre-update copies for good, then removes about 2.4 GB; after it there is no going back
       to the old version. He said go on 12/24. Pick: run it. First Auren does the look-only run again, then
       hands over `ssh -t tpgaming01 sudo bash /home/tphome/scripts/update/step11-cleanup.sh`; the log must end in OK
-- [ ] **2. Keep or drop the TBC voice pack (#6).** The voices play in the game: he made a new Blood Elf on
-      12/27, talked to a quest giver and heard everything. Needed: which pack sounds better (same quest
-      line in both), and whether he also turned the first quest in. Pick: if Wrath's is as good, drop
-      the TBC pack (1.8 GB)
+- [ ] **2. Delete the TBC voice pack for good (#6).** Moved out of the add-ons folder on 12/27, on his yes; the
+      Wrath pack does its job now. Needed: a little play time with Wrath alone, then a yes to delete
+      (frees 1.8 GB). Pick: delete once a Blood Elf quest has spoken with Wrath alone
 - [ ] **3. Two extras in the next server build (#7).** Needed: yes or no to each. `mod-multibot-bridge` (the
       MultiBot add-on he already approved can't work without it), pick: yes. The newer `mod-duel-reset`,
       pick: not now, fewer changes at once
@@ -43,14 +42,11 @@ answered by number. Nothing here moves until he calls.*
 
 ## Next
 - [ ] **On or after Dec 28:** clean up the update leftovers (#5, see "Waiting on Balih"). Balih's yes 12/21: keep the pre-update dumps, old etc and versions for good (~100 MB, one folder), remove the old bin, old v19 mmaps (exist nowhere else) and duplicates (~2.4 GB); script gated on the realm up and steady on 020e207d73eb. Also the desktop's 8.3 GB ~/azerothcore-update-2026-12 (keep logs, too-big list). Then Chapter 11 Part J. **Dec 24:** Balih said go on the Desk; held to the 28th, as the card promised. `scripts/update/step11-cleanup.sh` is written, tested on a made-up copy (it refuses when it should), and its look-only run passed on the Pi; the real run has not happened. It refuses before Dec 28. The desktop part is still by hand.
-- [ ] **(#6) Voice packs for Outland and Northrend (client), installed 12/24, heard in the game 12/27.**
-      `AI_VoiceOverData_TBC` and `AI_VoiceOverData_Wrath` sit beside the Vanilla pack; downloads matched
-      GitHub's checksums. The TBC pack ships 5 broken clips (quests 6502, 8325, 8476, 9677, 10024) and
-      outranks Wrath, so those 5 lines are switched off in its `sound_length_table.lua` and Wrath's copy
-      should play (original kept in the client folder as `AI_VoiceOverData_TBC-sound_length_table.lua.orig`).
-      Balih: a new Blood Elf, "all audio/voices are playing". Not confirmed: that both packs were heard
-      (accepting the first quest = Wrath, turning it in = TBC). The Wrath pack also
-      holds every quest line of the TBC pack: compare the voices, maybe TBC isn't needed (1.8 GB)
+- [ ] **(#6) Voices for Outland and Northrend (client): Wrath pack only, since 12/27.** Both packs were heard in
+      the game that day (accepting and turning in the first Blood Elf quest). The Wrath pack holds every
+      clip of the TBC pack, quests (11,553) and gossip (7,173), none empty, so TBC was moved to
+      `AddOns-moved-aside-20261227` in the client folder. To undo: game closed, move
+      `AI_VoiceOverData_TBC` back into `Interface/AddOns`. Left: hear Wrath alone in the game
 - [ ] **(#6) Then CompactRaidFrame 1.14 + `!!!ClassicAPI` 1.34 (client):** both zips opened and look clean,
       not installed; one add-on at a time
 - [ ] **(#7) Server batch: `mod-aoe-loot` + `mod-ah-bot-plus`**, go-ahead 12/24. Both pass the pre-check

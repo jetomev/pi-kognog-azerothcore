@@ -39,6 +39,9 @@ answered by number. Nothing here moves until he calls.*
       make their Tailscale account and get the client. Pick: after the clean-up
 - [ ] **9. His own list for the server and the client.** Announced through the Chief of Staff, nothing has
       arrived yet. Needed: the items, told here directly
+- [ ] **10. Two add-on changes, after the test in 2 (#6).** Needed: yes or no to each. (a) DBM, the boss
+      warnings: from 10.1.12 (July 2024) to today's code, 234 changes newer, many in the Classic and
+      Outland dungeons. Pick: yes. (b) Try Questie in place of pfQuest, old one set aside. Pick: yes
 
 ## Next
 - [ ] **On or after Dec 28:** clean up the update leftovers (#5, see "Waiting on Balih"). Balih's yes 12/21: keep the pre-update dumps, old etc and versions for good (~100 MB, one folder), remove the old bin, old v19 mmaps (exist nowhere else) and duplicates (~2.4 GB); script gated on the realm up and steady on 020e207d73eb. Also the desktop's 8.3 GB ~/azerothcore-update-2026-12 (keep logs, too-big list). Then Chapter 11 Part J. **Dec 24:** Balih said go on the Desk; held to the 28th, as the card promised. `scripts/update/step11-cleanup.sh` is written, tested on a made-up copy (it refuses when it should), and its look-only run passed on the Pi; the real run has not happened. It refuses before Dec 28. The desktop part is still by hand.
@@ -49,6 +52,14 @@ answered by number. Nothing here moves until he calls.*
 - [ ] **(#6) CompactRaidFrame 1.14 + `!!!ClassicAPI` 1.34 (client), installed 12/27, not seen in the game yet.**
       Party frames in the raid style are on by default. ClassicAPI 1.35 came out the same day; left for later.
       To undo: game closed, move both folders out of `Interface/AddOns`. After the test: steps and credits in the guide
+- [ ] **(#6) Client add-ons checked against their sources, 12/27 (read-only, nothing installed or tried).**
+      Same as the newest: Skada, VoiceOver, UnBot, Bagnon. No newer copy since the 2025 one in NoM0Re's
+      collection: Atlas, AtlasLoot, GTFO, Postal, Altoholic, TurnIn. Immersion: three small code changes after 1.4.14,
+      no release. DBM: see "Waiting on Balih" 10. **pfQuest's project is archived** (read-only, no more
+      fixes; 12 small changes after 7.0.1, never released); Questie-335 follows AzerothCore's own
+      quest data and was updated 12/27. It has an optional server module, `mod-questie-bridge`, not needed
+      to try it. Later, one at a time: OmniCC (cooldown numbers), Leatrix Plus. MultiBot stays the
+      pick to replace UnBot, after its server half (#7)
 - [ ] **(#7) Server batch: `mod-aoe-loot` + `mod-ah-bot-plus`**, go-ahead 12/24. Both pass the pre-check
       against core 020e207d7; the auction bot's needed core commit `3f46e05` is in. Not built, not run.
       Two extras wait on Balih (3): `mod-multibot-bridge` and the newer `mod-duel-reset` (04cabd87). Watch: aoe-loot changed a lot on 12/22-23, test it with bots and

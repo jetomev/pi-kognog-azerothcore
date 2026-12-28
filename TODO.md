@@ -19,9 +19,9 @@ answered by number. Nothing here moves until he calls.*
       It keeps the pre-update copies for good, then removes about 2.4 GB; after it there is no going back
       to the old version. He said go on 12/24. Pick: run it. First Auren does the look-only run again, then
       hands over `ssh -t tpgaming01 sudo bash /home/tphome/scripts/update/step11-cleanup.sh`; the log must end in OK
-- [ ] **2. Delete the TBC voice pack for good (#6).** Moved out of the add-ons folder on 12/27, on his yes; the
-      Wrath pack does its job now. Needed: a little play time with Wrath alone, then a yes to delete
-      (frees 1.8 GB). Pick: delete once a Blood Elf quest has spoken with Wrath alone
+- [ ] **2. One game test, two things (#6).** Needed: (a) `/immersion`, "Text speed" from 15 to 20 (then 25 if
+      the text still lags behind the voice), and which one feels right; (b) a party with a few bots: the new
+      raid-style frames show, clicking one targets that bot, no error pop-ups
 - [ ] **3. Two extras in the next server build (#7).** Needed: yes or no to each. `mod-multibot-bridge` (the
       MultiBot add-on he already approved can't work without it), pick: yes. The newer `mod-duel-reset`,
       pick: not now, fewer changes at once
@@ -42,13 +42,13 @@ answered by number. Nothing here moves until he calls.*
 
 ## Next
 - [ ] **On or after Dec 28:** clean up the update leftovers (#5, see "Waiting on Balih"). Balih's yes 12/21: keep the pre-update dumps, old etc and versions for good (~100 MB, one folder), remove the old bin, old v19 mmaps (exist nowhere else) and duplicates (~2.4 GB); script gated on the realm up and steady on 020e207d73eb. Also the desktop's 8.3 GB ~/azerothcore-update-2026-12 (keep logs, too-big list). Then Chapter 11 Part J. **Dec 24:** Balih said go on the Desk; held to the 28th, as the card promised. `scripts/update/step11-cleanup.sh` is written, tested on a made-up copy (it refuses when it should), and its look-only run passed on the Pi; the real run has not happened. It refuses before Dec 28. The desktop part is still by hand.
-- [ ] **(#6) Voices for Outland and Northrend (client): Wrath pack only, since 12/27.** Both packs were heard in
-      the game that day (accepting and turning in the first Blood Elf quest). The Wrath pack holds every
-      clip of the TBC pack, quests (11,553) and gossip (7,173), none empty, so TBC was moved to
-      `AddOns-moved-aside-20261227` in the client folder. To undo: game closed, move
-      `AI_VoiceOverData_TBC` back into `Interface/AddOns`. Left: hear Wrath alone in the game
-- [ ] **(#6) Then CompactRaidFrame 1.14 + `!!!ClassicAPI` 1.34 (client):** both zips opened and look clean,
-      not installed; one add-on at a time
+- [ ] **(#6) Voices for Outland and Northrend (client): Wrath pack only, heard in the game 12/27.** It holds
+      every clip of the TBC pack, quests (11,553) and gossip (7,173), none empty, so TBC was deleted on
+      12/27 on his yes (1.8 GB). Left: the text speed (Immersion times each line as letters / 15 + 2
+      seconds, without listening to the voice); if a faster one fits, it goes in the guide
+- [ ] **(#6) CompactRaidFrame 1.14 + `!!!ClassicAPI` 1.34 (client), installed 12/27, not seen in the game yet.**
+      Party frames in the raid style are on by default. ClassicAPI 1.35 came out the same day; left for later.
+      To undo: game closed, move both folders out of `Interface/AddOns`. After the test: steps and credits in the guide
 - [ ] **(#7) Server batch: `mod-aoe-loot` + `mod-ah-bot-plus`**, go-ahead 12/24. Both pass the pre-check
       against core 020e207d7; the auction bot's needed core commit `3f46e05` is in. Not built, not run.
       Two extras wait on Balih (3): `mod-multibot-bridge` and the newer `mod-duel-reset` (04cabd87). Watch: aoe-loot changed a lot on 12/22-23, test it with bots and

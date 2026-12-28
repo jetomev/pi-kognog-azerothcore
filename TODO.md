@@ -36,16 +36,19 @@ answered by number (a finished one leaves a gap). Nothing here moves until he ca
       make their Tailscale account and get the client. Pick: after the clean-up
 - [ ] **9. His own list for the server and the client.** Announced through the Chief of Staff, nothing has
       arrived yet. Needed: the items, told here directly
-- [ ] **10. Two add-on changes (the game test before them passed 12/27).** Needed: yes or no to each. (a) DBM, the boss
-      warnings: from 10.1.12 (July 2024) to today's code, 234 changes newer, many in the Classic and
-      Outland dungeons. Pick: yes. (b) Try Questie in place of pfQuest, old one set aside. Pick: yes
+- [ ] **10. Game test of the new DBM (#8).** Needed: `/dbm` opens, then a dungeon with a boss or two: warnings
+      and timers show, no error pop-ups. After it passes, Auren swaps pfQuest for Questie (he said go 12/27)
 
 ## Next
 - [ ] **On or after Dec 28:** clean up the update leftovers (#5, see "Waiting on Balih"). Balih's yes 12/21: keep the pre-update dumps, old etc and versions for good (~100 MB, one folder), remove the old bin, old v19 mmaps (exist nowhere else) and duplicates (~2.4 GB); script gated on the realm up and steady on 020e207d73eb. Also the desktop's 8.3 GB ~/azerothcore-update-2026-12 (keep logs, too-big list). Then Chapter 11 Part J. **Dec 24:** Balih said go on the Desk; held to the 28th, as the card promised. `scripts/update/step11-cleanup.sh` is written, tested on a made-up copy (it refuses when it should), and its look-only run passed on the Pi; the real run has not happened. It refuses before Dec 28. The desktop part is still by hand.
+- [ ] **(#8) DBM 10.1.13 alpha (source commit 2720fc0a) installed 12/27, not tested in the game yet.** To undo: game
+      closed, move the 36 `DBM-*` folders out of `Interface/AddOns`, put back the ones in
+      `~/Games/wow-addons-moved-aside/dbm-10.1.12-20261227-223630/AddOns` (settings are beside them).
+      Then Questie-335 in place of pfQuest, same way. The guide keeps 10.1.12 and pfQuest until each is proven
 - [ ] **Client add-ons checked against their sources, 12/27 (read-only, nothing installed or tried).**
       Same as the newest: Skada, VoiceOver, UnBot, Bagnon. No newer copy since the 2025 one in NoM0Re's
       collection: Atlas, AtlasLoot, GTFO, Postal, Altoholic, TurnIn. Immersion: three small code changes after 1.4.14,
-      no release. DBM: see "Waiting on Balih" 10. **pfQuest's project is archived** (read-only, no more
+      no release. DBM: updated, #8. **pfQuest's project is archived** (read-only, no more
       fixes; 12 small changes after 7.0.1, never released); Questie-335 follows AzerothCore's own
       quest data and was updated 12/27. It has an optional server module, `mod-questie-bridge`, not needed
       to try it. Later, one at a time: OmniCC (cooldown numbers), Leatrix Plus. MultiBot stays the

@@ -45,7 +45,8 @@ pages recommend:
   **[jejkas](https://github.com/jejkas)** (Auctionator) ·
   **[Wishmaster117](https://github.com/Wishmaster117)** (MultiBot) ·
   **[Lichborne-AC](https://github.com/Lichborne-AC)** (Playerbot Manager) ·
-  **[Tsoukie](https://gitlab.com/Tsoukie)** (CompactRaidFrame) ·
+  **[Tsoukie](https://gitlab.com/Tsoukie)** (CompactRaidFrame, ClassicAPI) ·
+  **[WrkX](https://github.com/WrkX)** (the Outland and Northrend voices for AI VoiceOver) ·
   **[Bennylavaa](https://github.com/Bennylavaa)** (pfQuest-wotlk)
 - **[NoM0Re](https://github.com/NoM0Re)** — for the add-on index that maps the whole scene.
 - **[ZhengPeiRu21](https://github.com/ZhengPeiRu21)** (mod-individual-progression),

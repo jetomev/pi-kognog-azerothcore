@@ -3,7 +3,8 @@
 **This page is the client half of the Optionals** — everything you install on the
 *player's* computer, not the Pi. Its sibling is
 [Server: modules + add-ons](optional-modules.md). Everything in the **installed kit**
-below was installed and play-tested on this realm's reference client (August 2026);
+below was installed and play-tested on this realm's reference client (August 2026,
+with additions in December 2026);
 the [More to explore](#-more-to-explore-curated-not-yet-tested) section at the end is
 curated but not yet tested.
 
@@ -40,7 +41,7 @@ one at a time, checking each works before the next — same rule as the server s
 > next. When something breaks after 11 installs at once, you learn nothing; one at a
 > time, the culprit identifies itself.
 
-## Part 1 — The installed kit (13 add-ons)
+## Part 1 — The installed kit (14 add-ons)
 
 The order below is deliberate: the first three change how you *play*, the rest are
 comfort. Stop wherever you like — every one is independent.
@@ -173,6 +174,10 @@ conversation. Pairs with AI VoiceOver below (same porter made both): text you ca
 - **Install:** unzip → move **`Immersion`** into `AddOns\`. (1 folder)
 - **Check:** talk to any quest giver — if you get the portrait dialogue view instead
   of the old text wall, it's alive. Quest markers (pfQuest) keep working as before.
+- **Text slower than the voice?** With AI VoiceOver (next) the voice can run ahead of the
+  text: Immersion times each line by its length and doesn't listen to the voice. Type
+  `/immersion`, open **Behavior**, and raise **Text speed**. It starts at 15; **30** is
+  what we settled on. The new speed applies the next time you talk to someone.
 
 ### 13. AI VoiceOver — quest givers that speak
 
@@ -194,13 +199,40 @@ and the voice data (big!).
 - **Check:** **restart the game fully** (not just `/reload`), then talk to a quest
   giver in a classic zone — you should *hear* the quest, with a small playback bar.
 
-> 💡 **Good to know:** the voices cover **classic-zone quests** (levels 1–60 content) —
-> exactly where this realm's questing lives right now. Outland/Northrend voice packs
-> exist in the community and get evaluated when someone outlevels Azeroth. One quirk:
+**Optional — voices for the later worlds.** The pack above covers the classic zones (levels
+1–60). A second one, by WrkX, adds The Burning Crusade and Wrath of the Lich King quests,
+including the Blood Elf starting area, which is where we heard it.
+
+- **Download both halves into the same folder** (2.3 GB together):
+  [AI_VoiceOverData_Wrath.zip.001](https://github.com/WrkX/AI_VoiceOverData_WOTLK/releases/download/1.1/AI_VoiceOverData_Wrath.zip.001)
+  and [AI_VoiceOverData_Wrath.zip.002](https://github.com/WrkX/AI_VoiceOverData_WOTLK/releases/download/1.1/AI_VoiceOverData_Wrath.zip.002)
+- **Install:** open the **`.001`** file with 7-Zip; it reads the second half by itself →
+  move **`AI_VoiceOverData_Wrath`** into `AddOns\`. (1 folder, about 23,000 files)
+- **Check:** restart the game fully, then talk to a quest giver in the Blood Elf starting area.
+- **Skip the separate TBC pack** by the same author. The Wrath pack already has a clip for
+  every quest and gossip line in it, and the TBC one shipped with five empty clips.
+
+> 💡 **Good to know:** one quirk:
 > the 3.3.5a client can't always cut a voice off mid-line (it predates the API that
 > allows it) — cosmetic, harmless.
 
-**Final count:** with everything above installed, `Interface\AddOns\` holds **82**
+### 14. CompactRaidFrame — clearer party and raid frames
+
+**What/why:** replaces the old party portraits with the compact boxes later versions of the
+game use. With a party of bots you see everyone's health at a glance, and clicking a box
+targets that bot. It needs a helper add-on, `!!!ClassicAPI`, by the same author.
+
+- **Download 1 — the frames:**
+  [compactraidframe-3.3.5-1.14.zip](https://gitlab.com/Tsoukie/compactraidframe-3.3.5/-/archive/1.14/compactraidframe-3.3.5-1.14.zip)
+- **Download 2 — the helper:**
+  [classicapi-1.34.zip](https://gitlab.com/Tsoukie/classicapi/-/archive/1.34/classicapi-1.34.zip)
+- **Install:** unzip both → from inside each wrapper folder, move **`CompactRaidFrame`** and
+  **`!!!ClassicAPI`** into `AddOns\`. Keep the three exclamation marks: they make the helper
+  load first. (2 folders)
+- **Check:** join a party with a bot or two. The party shows as compact boxes, clicking one
+  targets that bot, and no error window pops up.
+
+**Final count:** with everything above installed, `Interface\AddOns\` holds **85**
 non-Blizzard folders. Character-select's AddOns button should list them all.
 
 ## Part 2 — HD graphics: the WoD/Legion models pack
@@ -310,7 +342,6 @@ actually run them.
 |---|---|---|
 | MultiBot | Visual bot-control panel, an alternative to UnBot | [Wishmaster117/MultiBot-Chatless](https://github.com/Wishmaster117/MultiBot-Chatless) |
 | Playerbot Manager | Tracks bots' gear and raid composition | [Lichborne-AC/PlayerbotManager](https://github.com/Lichborne-AC/PlayerbotManager) |
-| CompactRaidFrame | Modern raid frames backport — pairs well with a bot raid | [Tsoukie/compactraidframe-3.3.5](https://gitlab.com/Tsoukie/compactraidframe-3.3.5) |
 | Questie | The other quest helper — explicitly matched to AzerothCore data. We chose pfQuest; if it ever disappoints, this is the replacement | [Aldori15/Questie](https://github.com/Aldori15/Questie) |
 | Leatrix Plus | Automation suite: auto-sell junk, auto-repair, speed tweaks | [Sattva-108/Leatrix_Plus](https://github.com/Sattva-108/Leatrix_Plus) |
 | WeakAuras | Graphical trigger framework: procs, cooldowns, custom displays | [Bunny67/WeakAuras-WotLK](https://github.com/Bunny67/WeakAuras-WotLK) |
@@ -324,8 +355,9 @@ kit's downloads above come straight from it).
 
 ## Status
 
-**The 13-add-on kit + the HD models pack: installed and play-tested on the reference
-client, August 2026.** (Latest additions: Immersion + AI VoiceOver — the "immersion
-pair" — promoted from the explore list below on 2026-08-05.) Rule unchanged: what's written here is what actually happened.
+**The 14-add-on kit + the HD models pack: installed and play-tested on the reference
+client, August 2026.** (Immersion + AI VoiceOver — the "immersion pair" — joined on
+2026-08-05; CompactRaidFrame and the Wrath voices on 2026-12-27, tested with a party of
+bots, not yet in a full raid.) Rule unchanged: what's written here is what actually happened.
 For the server half — modules compiled into the worldserver — see
 [Server: modules + add-ons](optional-modules.md).
